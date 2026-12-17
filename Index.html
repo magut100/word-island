@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>אי המילים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#24324a;--soft:#6b7a90;--sea:#25b9e6;--deep:#0f6fc0;--sand:#ffe3a6;--coral:#ff6b57;--sun:#ffc93c;--grape:#7c5cff;--mint:#3ddc97;--card:#fff;--r:26px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{margin:0;min-height:100%;font-family:'Fredoka','Varela Round',system-ui,Arial,sans-serif;color:var(--ink);background:#0f6fc0;overscroll-behavior:none}
+#app{min-height:100vh;max-width:560px;margin:0 auto;position:relative;background:#fff7ea;overflow-x:hidden}
+.en{direction:ltr;unicode-bidi:isolate}
+button{font-family:inherit;border:none;cursor:pointer;color:inherit;background:none;padding:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* 3D images */
+.e3d{width:1.15em;height:1.15em;object-fit:contain;vertical-align:middle;display:inline-block}
+.etxt{display:inline-block;line-height:1}
+.lettercard{display:inline-grid;place-items:center;width:1.15em;height:1.15em;border-radius:.28em;color:#fff;font-weight:700;font-size:.85em;line-height:1;vertical-align:middle;box-shadow:inset 0 -.08em 0 rgba(0,0,0,.18),0 .06em .12em rgba(0,0,0,.2)}
+.pimg{width:1.15em;height:1.15em;object-fit:cover;border-radius:.2em;vertical-align:middle}
+/* candy buttons */
+.btn{--c1:#ffd95a;--c2:#ffb21e;--sh:#d98a00;position:relative;background:linear-gradient(180deg,var(--c1),var(--c2));border-radius:22px;padding:15px 22px;font-size:21px;font-weight:700;color:#5a3a00;box-shadow:0 6px 0 var(--sh),0 10px 18px rgba(0,0,0,.18);transition:transform .12s cubic-bezier(.34,1.56,.64,1)}
+.btn::before{content:'';position:absolute;inset:5px 14px auto;height:38%;border-radius:16px;background:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,0));pointer-events:none}
+.btn:active{transform:translateY(4px) scale(.97,.94);box-shadow:0 2px 0 var(--sh)}
+.btn.green{--c1:#5ef0a8;--c2:#1fc77a;--sh:#12965a;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.btn.blue{--c1:#6fd3ff;--c2:#2b9cf2;--sh:#1569b8;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.btn.grape{--c1:#a68bff;--c2:#7c5cff;--sh:#5236c9;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.btn.white{--c1:#fff;--c2:#f1f4f8;--sh:#cfd7e2;color:var(--ink)}
+.btn[disabled]{opacity:.6}
+/* top bar */
+.topbar{position:sticky;top:0;z-index:20;display:flex;gap:6px;align-items:center;padding:8px 10px;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 4px 16px rgba(15,60,120,.15)}
+.pill{display:flex;gap:4px;align-items:center;font-weight:700;font-size:17px;padding:4px 10px 4px 8px;border-radius:999px;background:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.08);white-space:nowrap}
+.pill .e3d{width:26px;height:26px}
+.pill.gold{background:linear-gradient(#fff6d6,#ffe59a)}
+.pill.fire{background:linear-gradient(#fff0e0,#ffd2a8)}
+.pill.jar{background:linear-gradient(#efe8ff,#d9ccff);cursor:pointer}
+.spacer{flex:1}
+.ibtn{width:44px;height:44px;border-radius:16px;background:linear-gradient(#fff,#eef3fa);box-shadow:inset 0 -3px 0 rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.1);font-size:22px;flex:none;display:grid;place-items:center}
+.ibtn .e3d{width:28px;height:28px}
+.ibtn:active{transform:scale(.92)}
+/* ===== MAP ===== */
+.hero{position:relative;padding:18px 14px 26px;background:linear-gradient(#7fd6ff,#bdeeff 70%,#d8f6ff);overflow:hidden}
+.hero .sun{position:absolute;top:-30px;left:-20px;width:140px;height:140px;border-radius:50%;background:radial-gradient(#fff6c2,#ffd84a 55%,rgba(255,216,74,0) 70%)}
+.cloud{position:absolute;background:#fff;border-radius:99px;opacity:.9;animation:drift 30s linear infinite}
+.cloud::before,.cloud::after{content:'';position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:50%;height:160%;top:-70%;left:15%}.cloud::after{width:40%;height:130%;top:-50%;left:48%}
+@keyframes drift{from{transform:translateX(-120px)}to{transform:translateX(620px)}}
+.mascot{position:relative;display:flex;align-items:flex-end;gap:8px;z-index:2}
+.mascot .bird{font-size:84px;line-height:1;animation:hop 2.6s ease-in-out infinite;filter:drop-shadow(0 8px 6px rgba(0,60,120,.25))}
+.mascot .bird .e3d{width:1.1em;height:1.1em}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(-3deg)}45%{transform:translateY(-10px) rotate(3deg)}55%{transform:translateY(-10px) rotate(3deg)}}
+.bubble{position:relative;background:#fff;border-radius:22px;padding:12px 16px;font-size:19px;font-weight:600;box-shadow:0 6px 0 rgba(0,0,0,.06),0 8px 20px rgba(0,60,120,.15);margin-bottom:26px;max-width:72%}
+.bubble::after{content:'';position:absolute;bottom:14px;right:-10px;border:12px solid transparent;border-left-color:#fff;border-right:0}
+.jarcard{position:relative;z-index:2;margin-top:14px;background:linear-gradient(135deg,#8b6cff,#6a4cf0);border-radius:28px;padding:14px 16px;color:#fff;box-shadow:0 8px 0 #4a2fc4,0 14px 26px rgba(74,47,196,.35);cursor:pointer}
+.jarcard .row{display:flex;align-items:center;gap:12px}
+.jarcard .jic{font-size:54px;line-height:1;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
+.jarcard h3{margin:0;font-size:21px}
+.jarcard p{margin:2px 0 0;font-size:15px;opacity:.92}
+.slots10{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:12px}
+.slots10 i{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.22);box-shadow:inset 0 2px 3px rgba(0,0,0,.2);display:grid;place-items:center;font-style:normal;font-size:15px}
+.slots10 i.on{background:radial-gradient(circle at 35% 30%,#fff5b8,#ffcf3a 55%,#e9a200);box-shadow:0 2px 0 #b07800;animation:popin .5s both}
+.jarcard.locked{background:linear-gradient(135deg,#9aa6b8,#76839a);box-shadow:0 8px 0 #566278}
+.sea{position:relative;min-height:70vh;padding:30px 0 120px;background:linear-gradient(#3ccbf0,#1fa6e6 30%,#1381d1 70%,#0f63b0);overflow:hidden}
+.sea::before{content:'';position:absolute;inset:-40px 0 0;background-image:radial-gradient(ellipse 22px 5px at 30px 30px,rgba(255,255,255,.35) 60%,transparent 70%),radial-gradient(ellipse 14px 4px at 90px 70px,rgba(255,255,255,.25) 60%,transparent 70%);background-size:140px 100px;animation:waves 9s linear infinite;pointer-events:none}
+@keyframes waves{to{background-position:140px 100px,-140px 100px}}
+.path{position:absolute;top:0;left:0;width:100%;pointer-events:none}
+.isl{position:relative;width:60%;margin:0 0 34px;display:flex;flex-direction:column;align-items:center;cursor:pointer;z-index:1}
+.isl.a{margin-left:3%}.isl.b{margin-left:37%}
+.islart{position:relative;width:200px;height:150px;animation:bob 4.5s ease-in-out infinite}
+.isl:nth-child(odd) .islart{animation-delay:-2.2s}
+.islart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.islart .land{position:absolute;left:50%;top:30px;transform:translateX(-50%);font-size:72px;line-height:1;filter:drop-shadow(0 8px 4px rgba(0,40,80,.3))}
+.isl:active .islart{transform:scale(.95)}
+.sign{margin-top:-8px;position:relative;z-index:2;background:linear-gradient(#b97a4a,#8f5631);color:#fff6e6;border-radius:14px;padding:5px 16px 6px;font-weight:700;font-size:19px;box-shadow:0 4px 0 #64371b,0 8px 14px rgba(0,0,0,.25);text-shadow:0 2px 0 rgba(0,0,0,.25);text-align:center;line-height:1.15}
+.sign small{display:block;font-size:13px;font-weight:500;opacity:.9}
+.istat{display:flex;gap:6px;align-items:center;margin-top:7px;color:#fff;font-weight:600;font-size:14px;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.dots{display:flex;gap:3px}.dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.35)}.dots i.on{background:#ffd84a;box-shadow:0 0 6px #ffd84a}
+.badge{position:absolute;top:-4px;right:12%;background:linear-gradient(#ff8a73,#ff4d3a);color:#fff;font-size:14px;font-weight:700;border-radius:999px;padding:4px 11px;box-shadow:0 3px 0 #c22d1c;animation:pulse 1.3s infinite;z-index:3}
+.badge.gold{background:linear-gradient(#ffe58a,#ffbf1f);color:#6a4500;box-shadow:0 3px 0 #c58900;right:auto;left:12%}
+.isl.done .islart::after{content:'';position:absolute;top:-6px;left:22px;width:44px;height:44px;background:var(--trophy) center/contain no-repeat}
+.boat{position:absolute;left:-20px;bottom:6px;font-size:52px;animation:rock 2.4s ease-in-out infinite;z-index:3;filter:drop-shadow(0 6px 3px rgba(0,40,80,.35))}
+.boat .pet{position:absolute;top:-18px;left:16px;font-size:30px}
+@keyframes bob{50%{transform:translateY(-7px)}}
+@keyframes rock{50%{transform:rotate(8deg) translateY(-3px)}}
+@keyframes pulse{50%{transform:scale(1.1)}}
+@keyframes popin{from{transform:scale(0) rotate(-60deg)}70%{transform:scale(1.15)}to{transform:scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+.empty{color:#fff;text-align:center;font-size:21px;padding:40px 20px;font-weight:600}
+/* ===== panels ===== */
+.panel{min-height:calc(100vh - 60px);padding:14px 14px 100px;background:linear-gradient(#fff7ea,#ffeccc)}
+.phead{display:flex;align-items:center;gap:12px;margin:4px 0 12px}
+.phead h2{margin:0;font-size:28px;line-height:1.1}
+.phead small{display:block;color:var(--soft);font-size:16px;font-weight:500}
+.phead .big{font-size:58px;line-height:1;filter:drop-shadow(0 6px 4px rgba(0,0,0,.15))}
+.sub{color:var(--soft);font-size:16px;margin:2px 0 10px;font-weight:500}
+h3{margin:20px 0 10px;font-size:21px}
+.wgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:14px}
+.wtile{background:#fff;border-radius:20px;padding:8px 4px 7px;text-align:center;box-shadow:0 4px 0 #f0dcb8,0 6px 12px rgba(150,100,30,.08);animation:rise .4s both}
+.wtile .pic{font-size:44px;line-height:1.05}
+.wtile .w{font-weight:700;font-size:16px;margin-top:3px;word-break:break-word;line-height:1.1}
+.wtile.ms{box-shadow:0 4px 0 #ffcf3a,0 0 0 3px #ffe27a inset}
+.stations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.st{position:relative;background:linear-gradient(#fff,#fff8ee);border-radius:24px;padding:12px 6px 10px;text-align:center;box-shadow:0 6px 0 #f0dcb8,0 10px 18px rgba(150,100,30,.12);transition:transform .15s cubic-bezier(.34,1.56,.64,1);animation:rise .45s both}
+.st:active{transform:scale(.95)}
+.st .ic{font-size:50px;line-height:1.05}
+.st .nm{font-weight:700;font-size:17px;margin:4px 0 2px}
+.st .ss{font-size:20px;letter-spacing:1px}
+.dim{filter:grayscale(1);opacity:.25}
+.st.locked{filter:grayscale(.85);opacity:.55}
+.st .lock{position:absolute;top:8px;left:10px;font-size:20px}
+.st.next{box-shadow:0 6px 0 #ffb21e,0 0 0 4px #ffd95a,0 10px 22px rgba(255,170,0,.35);animation:rise .45s both,pulse 1.8s 0.5s infinite}
+.note{background:#fff;border-radius:20px;padding:14px;color:var(--soft);font-weight:600;text-align:center;box-shadow:0 4px 0 #f0dcb8;margin-top:18px}
+/* ===== game ===== */
+.game{min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(120% 60% at 50% 0%,#d9f4ff,#fff7ea 70%)}
+.ghead{display:flex;align-items:center;gap:10px;padding:12px}
+.bar{flex:1;height:20px;background:#e3ebf3;border-radius:99px;overflow:hidden;box-shadow:inset 0 3px 4px rgba(0,0,0,.1)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(#7ff0b6,#20c97b);border-radius:99px;transition:width .4s cubic-bezier(.34,1.56,.64,1);box-shadow:inset 0 -4px 0 rgba(0,0,0,.1),inset 0 4px 0 rgba(255,255,255,.4)}
+.gtitle{text-align:center;font-weight:700;font-size:19px;color:var(--soft)}
+.gbody{flex:1;padding:8px 16px 28px;display:flex;flex-direction:column;gap:16px}
+.q{font-size:19px;color:var(--soft);text-align:center;font-weight:600}
+.card{background:#fff;border-radius:32px;padding:18px 14px 20px;box-shadow:0 8px 0 #e6edf5,0 16px 30px rgba(20,60,120,.1);display:flex;flex-direction:column;gap:12px;align-items:center;animation:rise .45s both}
+.hero3d{font-size:150px;line-height:1;animation:breathe 3s ease-in-out infinite;filter:drop-shadow(0 14px 10px rgba(20,60,120,.18))}
+.hero3d.sm{font-size:110px}
+@keyframes breathe{50%{transform:translateY(-6px) scale(1.03)}}
+.word{font-size:62px;font-weight:700;color:#ff6b57;text-shadow:0 5px 0 #d6402d,0 10px 14px rgba(214,64,45,.25);letter-spacing:1px;text-align:center;word-break:break-word;line-height:1.05}
+.word.blue{color:#2b9cf2;text-shadow:0 5px 0 #1569b8,0 10px 14px rgba(21,105,184,.25)}
+.ribbon{position:relative;background:linear-gradient(#ffe27a,#ffc93c);color:#5a3a00;font-size:32px;font-weight:700;padding:8px 26px;border-radius:18px;box-shadow:0 5px 0 #d99a00;text-align:center}
+.speech{position:relative;direction:ltr;background:#eaf6ff;border-radius:22px;padding:12px 16px;font-size:22px;font-weight:500;text-align:center;line-height:1.45;width:100%}
+.speech b{color:#ff6b57}
+.hintbox{background:linear-gradient(#fff8d6,#ffefa8);border-radius:18px;padding:10px 14px;font-size:19px;text-align:center;font-weight:500;box-shadow:0 3px 0 #f2d46a}
+.sayrow{display:flex;justify-content:center;gap:12px;align-items:center}
+.say{width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8fe0ff,#2b9cf2 60%,#1a7fd4);box-shadow:0 6px 0 #1569b8,0 10px 16px rgba(21,105,184,.3);font-size:34px;flex:none;display:grid;place-items:center;transition:transform .12s}
+.say:active{transform:scale(.9)}
+.say .e3d{width:42px;height:42px}
+.say.sm{width:58px;height:58px}.say.sm .e3d{width:32px;height:32px}
+.say.yel{background:radial-gradient(circle at 35% 30%,#fff0a0,#ffc93c 60%,#f0a800);box-shadow:0 6px 0 #c58900}
+.say.xs{width:40px;height:40px;box-shadow:0 3px 0 #1569b8}.say.xs .e3d{width:22px;height:22px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{background:#fff;border-radius:24px;min-height:100px;font-size:26px;font-weight:700;box-shadow:0 6px 0 #dfe7f0,0 10px 18px rgba(20,60,120,.08);padding:10px;transition:transform .12s;animation:rise .4s both;word-break:break-word}
+.opt:nth-child(2){animation-delay:.05s}.opt:nth-child(3){animation-delay:.1s}.opt:nth-child(4){animation-delay:.15s}
+.opt:active{transform:scale(.96)}
+.opt.pic{font-size:84px;line-height:1}
+.opt.ok{background:linear-gradient(#e3ffef,#b9f5d4);box-shadow:0 6px 0 #20c97b;animation:yay .5s}
+.opt.bad{background:linear-gradient(#ffecec,#ffd0cc);box-shadow:0 6px 0 #ff6b57;animation:shake .4s}
+@keyframes yay{40%{transform:scale(1.08) rotate(-2deg)}}
+@keyframes shake{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+.bigq{font-size:44px;font-weight:700;text-align:center}
+.slots{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;direction:ltr}
+.slot{width:40px;height:54px;border-radius:12px;background:#eef3f9;box-shadow:inset 0 3px 4px rgba(0,0,0,.08);font-size:34px;font-weight:700;text-align:center;line-height:54px;color:#2b9cf2}
+.slot.f{background:#e3ffef;color:#12965a;animation:popin .3s}
+.slot.sp{background:none;box-shadow:none;width:16px}
+.tiles{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;direction:ltr}
+.tile{width:56px;height:62px;border-radius:16px;background:linear-gradient(#fff,#f3f7fc);font-size:32px;font-weight:700;box-shadow:0 6px 0 #cfd9e6;color:var(--ink)}
+.tile:active{transform:translateY(3px);box-shadow:0 3px 0 #cfd9e6}
+.tile.used{visibility:hidden}
+.tile.bad{background:#ffd0cc;animation:shake .4s}
+.sent{direction:ltr;text-align:center;font-size:28px;font-weight:600;background:#fff;border-radius:26px;padding:22px 16px;box-shadow:0 6px 0 #e6edf5;line-height:1.5;animation:rise .4s both}
+.blank{display:inline-block;min-width:96px;border-bottom:5px solid #2b9cf2;color:#2b9cf2}
+.navrow{display:flex;gap:12px}.navrow .btn{flex:1}
+.mem{display:grid;gap:10px}
+.mc{aspect-ratio:1;perspective:700px}
+.mc .in{position:relative;width:100%;height:100%;transition:transform .4s cubic-bezier(.34,1.56,.64,1);transform-style:preserve-3d}
+.mc.open .in{transform:rotateY(180deg)}
+.mc .fr,.mc .bk{position:absolute;inset:0;border-radius:18px;-webkit-backface-visibility:hidden;backface-visibility:hidden;display:grid;place-items:center;box-shadow:0 5px 0 rgba(0,0,0,.14)}
+.mc .fr{background:linear-gradient(135deg,#a68bff,#7c5cff);font-size:34px;color:#fff}
+.mc .bk{background:#fff;transform:rotateY(180deg);font-size:21px;font-weight:700;padding:4px;word-break:break-word}
+.mc .bk.pic{font-size:54px}
+.mc.match .bk{background:linear-gradient(#e3ffef,#b9f5d4)}
+.bhead{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:22px;padding:8px 14px;box-shadow:0 5px 0 #e6edf5}
+.target{font-size:28px;font-weight:700;display:flex;gap:8px;align-items:center}
+.target .e3d{width:44px;height:44px}
+.hearts{font-size:26px}
+.sky{position:relative;flex:1;overflow:hidden;background:linear-gradient(#8fdcff,#dff5ff);border-radius:26px;min-height:60vh;touch-action:manipulation;box-shadow:inset 0 4px 10px rgba(0,60,120,.15)}
+.bal{position:absolute;bottom:-140px;width:104px;height:122px;border-radius:50% 50% 47% 47%/55% 55% 45% 45%;display:grid;place-items:center;font-weight:700;font-size:20px;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.4);box-shadow:inset -12px -14px 0 rgba(0,0,0,.12),inset 10px 10px 18px rgba(255,255,255,.35);padding:6px;will-change:transform}
+.bal::before{content:'';position:absolute;top:16px;left:22px;width:20px;height:30px;border-radius:50%;background:rgba(255,255,255,.55);transform:rotate(25deg)}
+.bal::after{content:'';position:absolute;bottom:-40px;left:50%;width:2px;height:40px;background:rgba(0,0,0,.25)}
+.bal.pop{animation:popa .25s forwards}.bal.wrongb{animation:shake .4s}
+@keyframes popa{to{transform:scale(1.7);opacity:0}}
+.result{text-align:center;padding:40px 20px;display:flex;flex-direction:column;gap:20px;align-items:center}
+.rtitle{font-size:36px;font-weight:700}
+.rstars{font-size:76px;letter-spacing:6px}.rstars span{display:inline-block;animation:popin .6s both}
+.rbtns{display:flex;flex-direction:column;gap:14px;width:100%;max-width:360px}
+.modal{position:fixed;inset:0;background:rgba(20,30,60,.55);display:grid;place-items:center;z-index:50;padding:20px;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.mbox{background:linear-gradient(#fff,#fff8ee);border-radius:32px;padding:24px 20px;text-align:center;max-width:380px;width:100%;display:flex;flex-direction:column;gap:14px;align-items:center;box-shadow:0 10px 0 #f0dcb8,0 20px 40px rgba(0,0,0,.3);animation:popin .45s}
+.mbig{font-size:120px;line-height:1;cursor:pointer}
+.mbig.wiggle{animation:shake .25s 4}
+.mt{font-size:26px;font-weight:700}
+.mp{font-size:18px;color:var(--soft);font-weight:500}
+.money{font-size:56px;font-weight:700;color:#12965a;text-shadow:0 4px 0 #b9f5d4}
+.keypad{display:grid;grid-template-columns:repeat(3,64px);gap:10px;direction:ltr}
+.keypad button{height:58px;border-radius:16px;background:linear-gradient(#fff,#eef3fa);box-shadow:0 4px 0 #cfd9e6;font-size:26px;font-weight:700}
+.pinv{font-size:34px;letter-spacing:12px;min-height:44px;font-weight:700}
+/* shop / album / jar */
+.shop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sitem{background:#fff;border-radius:22px;padding:12px 4px;box-shadow:0 5px 0 #f0dcb8}
+.sitem .se{font-size:58px;line-height:1.1}.sitem .sp{font-weight:700;font-size:16px;margin-top:4px}
+.sitem.eq{box-shadow:0 5px 0 #20c97b,0 0 0 4px #5ef0a8}
+.album{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.album div{background:#fff;border-radius:16px;aspect-ratio:1;display:grid;place-items:center;font-size:40px;box-shadow:0 4px 0 #f0dcb8}
+.album .no{filter:grayscale(1);opacity:.25}
+.rule{background:#fff;border-radius:22px;padding:14px 16px;box-shadow:0 4px 0 #f0dcb8;font-size:17px;line-height:1.5}
+.rule b{color:var(--grape)}
+.prog{display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:8px 12px;box-shadow:0 3px 0 #f0dcb8;margin-bottom:8px}
+.prog .pic{font-size:38px;line-height:1}
+.prog .nm{font-weight:700;font-size:19px;min-width:72px}
+.prog .ticks{display:flex;gap:10px;flex:1;justify-content:flex-end;font-size:14px;color:var(--soft);font-weight:600}
+.prog .ticks span.ok{color:#12965a}
+.rwd{background:#fff;border-radius:24px;padding:14px;box-shadow:0 5px 0 #f0dcb8;margin-bottom:12px}
+.rwd .top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.rwd .t{font-weight:700;font-size:20px}
+.rwd .chips{display:flex;flex-wrap:wrap;gap:6px;direction:ltr;justify-content:flex-end}
+.chip{background:#f3eeff;border-radius:12px;padding:4px 10px;font-weight:600;font-size:16px}
+.chip.bad{background:#ffe1dc;color:#c22d1c}
+.tag{border-radius:999px;padding:5px 12px;font-weight:700;font-size:15px;white-space:nowrap}
+.tag.wait{background:#fff1c7;color:#8a5a00}.tag.paid{background:#d6f8e6;color:#12965a}
+.warn{background:linear-gradient(#ffe9e4,#ffd3ca);border-radius:22px;padding:14px;margin:10px 0;box-shadow:0 4px 0 #ffb3a6;font-weight:600;font-size:17px;text-align:center}
+.loading{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:linear-gradient(#7fd6ff,#1381d1);color:#fff;font-size:24px;font-weight:700}
+.loading .bl{font-size:90px;animation:rock 1.5s ease-in-out infinite}
+#toast{position:fixed;top:74px;left:50%;transform:translateX(-50%);background:#24324a;color:#fff;padding:11px 18px;border-radius:16px;font-weight:600;opacity:0;transition:opacity .3s;z-index:99;pointer-events:none;max-width:92vw;text-align:center;font-size:17px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.confetti{position:fixed;top:-60px;font-size:32px;z-index:98;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(600deg)}}
+.demo{background:#fff1c7;text-align:center;font-size:13px;padding:4px;color:#8a5a00}
+.mis{background:#fff;border-radius:24px;margin-bottom:12px;box-shadow:0 5px 0 #f0dcb8,0 8px 16px rgba(150,100,30,.1);overflow:hidden;animation:rise .4s both}
+.mhead{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;text-align:right;background:none}
+.mnum{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:23px;font-weight:700;color:#fff;background:linear-gradient(#6fd3ff,#2b9cf2);box-shadow:0 4px 0 #1569b8}
+.mtx{flex:1;min-width:0;font-size:21px;font-weight:700;line-height:1.15}
+.mtx small{display:block;font-size:14px;font-weight:500;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:right}
+.mst{flex:none;font-size:16px;font-weight:700;color:var(--soft)}
+.mbody{display:none;padding:2px 12px 14px}
+.mis.open .mbody{display:block}
+.mis.open{box-shadow:0 5px 0 #ffb21e,0 0 0 3px #ffd95a,0 10px 20px rgba(255,170,0,.25)}
+.mis.done .mnum{background:linear-gradient(#5ef0a8,#1fc77a);box-shadow:0 4px 0 #12965a}
+.mis.done .mst{color:#1fc77a;font-size:22px}
+.mis.locked .mnum{background:linear-gradient(#d5dbe5,#aab4c3);box-shadow:0 4px 0 #8a95a6}
+.mis.locked .mtx{color:#9aa5b5}
+.mis.final .mnum{background:linear-gradient(#ffd95a,#ffb21e);box-shadow:0 4px 0 #d98a00}
+.mis .note{margin-top:4px}
+.pill.win{font-size:21px;padding:8px 16px;background:linear-gradient(#5ef0a8,#1fc77a);color:#fff}
+.opt .cap{font-size:22px;line-height:1.15;margin-top:6px;font-weight:700;color:var(--ink)}
+.opt.pic{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.mc .cap{font-size:14px;line-height:1.1;margin-top:2px;font-weight:700;color:var(--ink)}
+.oralb{width:100%;margin-top:16px;font-size:20px;display:flex;align-items:center;justify-content:center;gap:8px}
+.oralb .e3d{width:34px;height:34px}
+.oralmap{position:relative;z-index:2;margin-top:18px}
+.oral{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.typerow{display:flex;gap:8px}
+.typerow input{flex:1;min-width:0;font:inherit;font-size:24px;font-weight:600;padding:12px 14px;border-radius:18px;border:3px solid #cfe3f5;background:#fff;color:var(--ink);outline:none}
+.typerow input:focus{border-color:#2b9cf2}
+.typerow .btn{padding:12px 16px}
+.misslist{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.mw{background:#fff4f2;border-radius:14px;padding:8px 10px;font-size:19px;font-weight:700;color:var(--ink)}
+.mw .en{color:#ff6b57}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+<script>
+const E3D_LIST="0023-fe0f-20e3,002a-fe0f-20e3,0030-fe0f-20e3,0031-fe0f-20e3,0032-fe0f-20e3,0033-fe0f-20e3,0034-fe0f-20e3,0035-fe0f-20e3,0036-fe0f-20e3,0037-fe0f-20e3,0038-fe0f-20e3,0039-fe0f-20e3,00a9-fe0f,00ae-fe0f,1f004,1f0cf,1f170-fe0f,1f171-fe0f,1f17e-fe0f,1f17f-fe0f,1f18e,1f191,1f192,1f193,1f194,1f195,1f196,1f197,1f198,1f199,1f19a,1f1e6-1f1e8,1f1e6-1f1e9,1f1e6-1f1ea,1f1e6-1f1eb,1f1e6-1f1ec,1f1e6-1f1ee,1f1e6-1f1f1,1f1e6-1f1f2,1f1e6-1f1f4,1f1e6-1f1f6,1f1e6-1f1f7,1f1e6-1f1f8,1f1e6-1f1f9,1f1e6-1f1fa,1f1e6-1f1fc,1f1e6-1f1fd,1f1e6-1f1ff,1f1e7-1f1e6,1f1e7-1f1e7,1f1e7-1f1e9,1f1e7-1f1ea,1f1e7-1f1eb,1f1e7-1f1ec,1f1e7-1f1ed,1f1e7-1f1ee,1f1e7-1f1ef,1f1e7-1f1f2,1f1e7-1f1f3,1f1e7-1f1f4,1f1e7-1f1f7,1f1e7-1f1f8,1f1e7-1f1f9,1f1e7-1f1fc,1f1e7-1f1fe,1f1e7-1f1ff,1f1e8-1f1e6,1f1e8-1f1e8,1f1e8-1f1e9,1f1e8-1f1eb,1f1e8-1f1ec,1f1e8-1f1ed,1f1e8-1f1ee,1f1e8-1f1f0,1f1e8-1f1f1,1f1e8-1f1f2,1f1e8-1f1f3,1f1e8-1f1f4,1f1e8-1f1f7,1f1e8-1f1fa,1f1e8-1f1fb,1f1e8-1f1fc,1f1e8-1f1fd,1f1e8-1f1fe,1f1e8-1f1ff,1f1e9-1f1ea,1f1e9-1f1ef,1f1e9-1f1f0,1f1e9-1f1f2,1f1e9-1f1f4,1f1e9-1f1ff,1f1ea-1f1e8,1f1ea-1f1ea,1f1ea-1f1ec,1f1ea-1f1ed,1f1ea-1f1f7,1f1ea-1f1f8,1f1ea-1f1f9,1f1ea-1f1fa,1f1eb-1f1ee,1f1eb-1f1ef,1f1eb-1f1f0,1f1eb-1f1f2,1f1eb-1f1f4,1f1eb-1f1f7,1f1ec-1f1e6,1f1ec-1f1e7,1f1ec-1f1e9,1f1ec-1f1ea,1f1ec-1f1eb,1f1ec-1f1ec,1f1ec-1f1ed,1f1ec-1f1ee,1f1ec-1f1f1,1f1ec-1f1f2,1f1ec-1f1f3,1f1ec-1f1f5,1f1ec-1f1f6,1f1ec-1f1f7,1f1ec-1f1f8,1f1ec-1f1f9,1f1ec-1f1fa,1f1ec-1f1fc,1f1ec-1f1fe,1f1ed-1f1f0,1f1ed-1f1f3,1f1ed-1f1f7,1f1ed-1f1f9,1f1ed-1f1fa,1f1ee-1f1e8,1f1ee-1f1e9,1f1ee-1f1ea,1f1ee-1f1f1,1f1ee-1f1f2,1f1ee-1f1f3,1f1ee-1f1f4,1f1ee-1f1f6,1f1ee-1f1f7,1f1ee-1f1f8,1f1ee-1f1f9,1f1ef-1f1ea,1f1ef-1f1f2,1f1ef-1f1f4,1f1ef-1f1f5,1f1f0-1f1ea,1f1f0-1f1ec,1f1f0-1f1ed,1f1f0-1f1ee,1f1f0-1f1f2,1f1f0-1f1f3,1f1f0-1f1f5,1f1f0-1f1f7,1f1f0-1f1fc,1f1f0-1f1fe,1f1f0-1f1ff,1f1f1-1f1e6,1f1f1-1f1e7,1f1f1-1f1e8,1f1f1-1f1ee,1f1f1-1f1f0,1f1f1-1f1f7,1f1f1-1f1f8,1f1f1-1f1f9,1f1f1-1f1fa,1f1f1-1f1fb,1f1f1-1f1fe,1f1f2-1f1e6,1f1f2-1f1e8,1f1f2-1f1e9,1f1f2-1f1ea,1f1f2-1f1ec,1f1f2-1f1ed,1f1f2-1f1f0,1f1f2-1f1f1,1f1f2-1f1f2,1f1f2-1f1f3,1f1f2-1f1f4,1f1f2-1f1f5,1f1f2-1f1f6,1f1f2-1f1f7,1f1f2-1f1f8,1f1f2-1f1f9,1f1f2-1f1fa,1f1f2-1f1fb,1f1f2-1f1fc,1f1f2-1f1fd,1f1f2-1f1fe,1f1f2-1f1ff,1f1f3-1f1e6,1f1f3-1f1e8,1f1f3-1f1ea,1f1f3-1f1eb,1f1f3-1f1ec,1f1f3-1f1ee,1f1f3-1f1f1,1f1f3-1f1f4,1f1f3-1f1f5,1f1f3-1f1f7,1f1f3-1f1fa,1f1f3-1f1ff,1f1f4-1f1f2,1f1f5-1f1e6,1f1f5-1f1ea,1f1f5-1f1eb,1f1f5-1f1ec,1f1f5-1f1ed,1f1f5-1f1f0,1f1f5-1f1f1,1f1f5-1f1f2,1f1f5-1f1f3,1f1f5-1f1f7,1f1f5-1f1f8,1f1f5-1f1f9,1f1f5-1f1fc,1f1f5-1f1fe,1f1f6-1f1e6,1f1f7-1f1f4,1f1f7-1f1f8,1f1f7-1f1fa,1f1f7-1f1fc,1f1f8-1f1e6,1f1f8-1f1e7,1f1f8-1f1e8,1f1f8-1f1e9,1f1f8-1f1ea,1f1f8-1f1ec,1f1f8-1f1ed,1f1f8-1f1ee,1f1f8-1f1f0,1f1f8-1f1f1,1f1f8-1f1f2,1f1f8-1f1f3,1f1f8-1f1f4,1f1f8-1f1f7,1f1f8-1f1f8,1f1f8-1f1f9,1f1f8-1f1fb,1f1f8-1f1fd,1f1f8-1f1fe,1f1f8-1f1ff,1f1f9-1f1e6,1f1f9-1f1e8,1f1f9-1f1ec,1f1f9-1f1ed,1f1f9-1f1ef,1f1f9-1f1f0,1f1f9-1f1f1,1f1f9-1f1f2,1f1f9-1f1f3,1f1f9-1f1f4,1f1f9-1f1f7,1f1f9-1f1f9,1f1f9-1f1fb,1f1f9-1f1fc,1f1f9-1f1ff,1f1fa-1f1e6,1f1fa-1f1ec,1f1fa-1f1f3,1f1fa-1f1f8,1f1fa-1f1fe,1f1fa-1f1ff,1f1fb-1f1e6,1f1fb-1f1e8,1f1fb-1f1ea,1f1fb-1f1ec,1f1fb-1f1ee,1f1fb-1f1f3,1f1fb-1f1fa,1f1fc-1f1eb,1f1fc-1f1f8,1f1fd-1f1f0,1f1fe-1f1ea,1f1fe-1f1f9,1f1ff-1f1e6,1f1ff-1f1f2,1f1ff-1f1fc,1f201,1f202-fe0f,1f21a,1f22f,1f232,1f233,1f234,1f235,1f236,1f237-fe0f,1f238,1f239,1f23a,1f250,1f251,1f300,1f301,1f302,1f303,1f304,1f305,1f306,1f307,1f308,1f309,1f30a,1f30b,1f30c,1f30d,1f30e,1f30f,1f310,1f311,1f312,1f313,1f314,1f315,1f316,1f317,1f318,1f319,1f31a,1f31b,1f31c,1f31d,1f31e,1f31f,1f320,1f321-fe0f,1f324-fe0f,1f325-fe0f,1f326-fe0f,1f327-fe0f,1f328-fe0f,1f329-fe0f,1f32a-fe0f,1f32b-fe0f,1f32c-fe0f,1f32d,1f32e,1f32f,1f330,1f331,1f332,1f333,1f334,1f335,1f336-fe0f,1f337,1f338,1f339,1f33a,1f33b,1f33c,1f33d,1f33e,1f33f,1f340,1f341,1f342,1f343,1f344,1f345,1f346,1f347,1f348,1f349,1f34a,1f34b,1f34c,1f34d,1f34e,1f34f,1f350,1f351,1f352,1f353,1f354,1f355,1f356,1f357,1f358,1f359,1f35a,1f35b,1f35c,1f35d,1f35e,1f35f,1f360,1f361,1f362,1f363,1f364,1f365,1f366,1f367,1f368,1f369,1f36a,1f36b,1f36c,1f36d,1f36e,1f36f,1f370,1f371,1f372,1f373,1f374,1f375,1f376,1f377,1f378,1f379,1f37a,1f37b,1f37c,1f37d-fe0f,1f37e,1f37f,1f380,1f381,1f382,1f383,1f384,1f385,1f385-1f3fb,1f385-1f3fc,1f385-1f3fd,1f385-1f3fe,1f385-1f3ff,1f386,1f387,1f388,1f389,1f38a,1f38b,1f38c,1f38d,1f38e,1f38f,1f390,1f391,1f392,1f393,1f396-fe0f,1f397-fe0f,1f399-fe0f,1f39a-fe0f,1f39b-fe0f,1f39e-fe0f,1f39f-fe0f,1f3a0,1f3a1,1f3a2,1f3a3,1f3a4,1f3a5,1f3a6,1f3a7,1f3a8,1f3a9,1f3aa,1f3ab,1f3ac,1f3ad,1f3ae,1f3af,1f3b0,1f3b1,1f3b2,1f3b3,1f3b4,1f3b5,1f3b6,1f3b7,1f3b8,1f3b9,1f3ba,1f3bb,1f3bc,1f3bd,1f3be,1f3bf,1f3c0,1f3c1,1f3c2,1f3c2-1f3fb,1f3c2-1f3fc,1f3c2-1f3fd,1f3c2-1f3fe,1f3c2-1f3ff,1f3c3,1f3c3-1f3fb,1f3c3-1f3fb-200d-2640-fe0f,1f3c3-1f3fb-200d-2642-fe0f,1f3c3-1f3fc,1f3c3-1f3fc-200d-2640-fe0f,1f3c3-1f3fc-200d-2642-fe0f,1f3c3-1f3fd,1f3c3-1f3fd-200d-2640-fe0f,1f3c3-1f3fd-200d-2642-fe0f,1f3c3-1f3fe,1f3c3-1f3fe-200d-2640-fe0f,1f3c3-1f3fe-200d-2642-fe0f,1f3c3-1f3ff,1f3c3-1f3ff-200d-2640-fe0f,1f3c3-1f3ff-200d-2642-fe0f,1f3c3-200d-2640-fe0f,1f3c3-200d-2642-fe0f,1f3c4,1f3c4-1f3fb,1f3c4-1f3fb-200d-2640-fe0f,1f3c4-1f3fb-200d-2642-fe0f,1f3c4-1f3fc,1f3c4-1f3fc-200d-2640-fe0f,1f3c4-1f3fc-200d-2642-fe0f,1f3c4-1f3fd,1f3c4-1f3fd-200d-2640-fe0f,1f3c4-1f3fd-200d-2642-fe0f,1f3c4-1f3fe,1f3c4-1f3fe-200d-2640-fe0f,1f3c4-1f3fe-200d-2642-fe0f,1f3c4-1f3ff,1f3c4-1f3ff-200d-2640-fe0f,1f3c4-1f3ff-200d-2642-fe0f,1f3c4-200d-2640-fe0f,1f3c4-200d-2642-fe0f,1f3c5,1f3c6,1f3c7,1f3c7-1f3fb,1f3c7-1f3fc,1f3c7-1f3fd,1f3c7-1f3fe,1f3c7-1f3ff,1f3c8,1f3c9,1f3ca,1f3ca-1f3fb,1f3ca-1f3fb-200d-2640-fe0f,1f3ca-1f3fb-200d-2642-fe0f,1f3ca-1f3fc,1f3ca-1f3fc-200d-2640-fe0f,1f3ca-1f3fc-200d-2642-fe0f,1f3ca-1f3fd,1f3ca-1f3fd-200d-2640-fe0f,1f3ca-1f3fd-200d-2642-fe0f,1f3ca-1f3fe,1f3ca-1f3fe-200d-2640-fe0f,1f3ca-1f3fe-200d-2642-fe0f,1f3ca-1f3ff,1f3ca-1f3ff-200d-2640-fe0f,1f3ca-1f3ff-200d-2642-fe0f,1f3ca-200d-2640-fe0f,1f3ca-200d-2642-fe0f,1f3cb-1f3fb,1f3cb-1f3fb-200d-2640-fe0f,1f3cb-1f3fb-200d-2642-fe0f,1f3cb-1f3fc,1f3cb-1f3fc-200d-2640-fe0f,1f3cb-1f3fc-200d-2642-fe0f,1f3cb-1f3fd,1f3cb-1f3fd-200d-2640-fe0f,1f3cb-1f3fd-200d-2642-fe0f,1f3cb-1f3fe,1f3cb-1f3fe-200d-2640-fe0f,1f3cb-1f3fe-200d-2642-fe0f,1f3cb-1f3ff,1f3cb-1f3ff-200d-2640-fe0f,1f3cb-1f3ff-200d-2642-fe0f,1f3cb-fe0f,1f3cb-fe0f-200d-2640-fe0f,1f3cb-fe0f-200d-2642-fe0f,1f3cc-1f3fb,1f3cc-1f3fb-200d-2640-fe0f,1f3cc-1f3fb-200d-2642-fe0f,1f3cc-1f3fc,1f3cc-1f3fc-200d-2640-fe0f,1f3cc-1f3fc-200d-2642-fe0f,1f3cc-1f3fd,1f3cc-1f3fd-200d-2640-fe0f,1f3cc-1f3fd-200d-2642-fe0f,1f3cc-1f3fe,1f3cc-1f3fe-200d-2640-fe0f,1f3cc-1f3fe-200d-2642-fe0f,1f3cc-1f3ff,1f3cc-1f3ff-200d-2640-fe0f,1f3cc-1f3ff-200d-2642-fe0f,1f3cc-fe0f,1f3cc-fe0f-200d-2640-fe0f,1f3cc-fe0f-200d-2642-fe0f,1f3cd-fe0f,1f3ce-fe0f,1f3cf,1f3d0,1f3d1,1f3d2,1f3d3,1f3d4-fe0f,1f3d5-fe0f,1f3d6-fe0f,1f3d7-fe0f,1f3d8-fe0f,1f3d9-fe0f,1f3da-fe0f,1f3db-fe0f,1f3dc-fe0f,1f3dd-fe0f,1f3de-fe0f,1f3df-fe0f,1f3e0,1f3e1,1f3e2,1f3e3,1f3e4,1f3e5,1f3e6,1f3e7,1f3e8,1f3e9,1f3ea,1f3eb,1f3ec,1f3ed,1f3ee,1f3ef,1f3f0,1f3f3-fe0f,1f3f3-fe0f-200d-1f308,1f3f3-fe0f-200d-26a7-fe0f,1f3f4,1f3f4-200d-2620-fe0f,1f3f4-e0067_e0062_e0065_e006e_e0067,1f3f4-e0067_e0062_e0073_e0063_e0074,1f3f4-e0067_e0062_e0077_e006c_e0073,1f3f5-fe0f,1f3f7-fe0f,1f3f8,1f3f9,1f3fa,1f400,1f401,1f402,1f403,1f404,1f405,1f406,1f407,1f408,1f408-200d-2b1b,1f409,1f40a,1f40b,1f40c,1f40d,1f40e,1f40f,1f410,1f411,1f412,1f413,1f414,1f415,1f415-200d-1f9ba,1f416,1f417,1f418,1f419,1f41a,1f41b,1f41c,1f41d,1f41e,1f41f,1f420,1f421,1f422,1f423,1f424,1f425,1f426,1f426-200d-2b1b,1f427,1f428,1f429,1f42a,1f42b,1f42c,1f42d,1f42e,1f42f,1f430,1f431,1f432,1f433,1f434,1f435,1f436,1f437,1f438,1f439,1f43a,1f43b,1f43b-200d-2744-fe0f,1f43c,1f43d,1f43e,1f43f-fe0f,1f440,1f441-200d-1f5e8,1f441-fe0f,1f441-fe0f-200d-1f5e8-fe0f,1f442,1f442-1f3fb,1f442-1f3fc,1f442-1f3fd,1f442-1f3fe,1f442-1f3ff,1f443,1f443-1f3fb,1f443-1f3fc,1f443-1f3fd,1f443-1f3fe,1f443-1f3ff,1f444,1f445,1f446,1f446-1f3fb,1f446-1f3fc,1f446-1f3fd,1f446-1f3fe,1f446-1f3ff,1f447,1f447-1f3fb,1f447-1f3fc,1f447-1f3fd,1f447-1f3fe,1f447-1f3ff,1f448,1f448-1f3fb,1f448-1f3fc,1f448-1f3fd,1f448-1f3fe,1f448-1f3ff,1f449,1f449-1f3fb,1f449-1f3fc,1f449-1f3fd,1f449-1f3fe,1f449-1f3ff,1f44a,1f44a-1f3fb,1f44a-1f3fc,1f44a-1f3fd,1f44a-1f3fe,1f44a-1f3ff,1f44b,1f44b-1f3fb,1f44b-1f3fc,1f44b-1f3fd,1f44b-1f3fe,1f44b-1f3ff,1f44c,1f44c-1f3fb,1f44c-1f3fc,1f44c-1f3fd,1f44c-1f3fe,1f44c-1f3ff,1f44d,1f44d-1f3fb,1f44d-1f3fc,1f44d-1f3fd,1f44d-1f3fe,1f44d-1f3ff,1f44e,1f44e-1f3fb,1f44e-1f3fc,1f44e-1f3fd,1f44e-1f3fe,1f44e-1f3ff,1f44f,1f44f-1f3fb,1f44f-1f3fc,1f44f-1f3fd,1f44f-1f3fe,1f44f-1f3ff,1f450,1f450-1f3fb,1f450-1f3fc,1f450-1f3fd,1f450-1f3fe,1f450-1f3ff,1f451,1f452,1f453,1f454,1f455,1f456,1f457,1f458,1f459,1f45a,1f45b,1f45c,1f45d,1f45e,1f45f,1f460,1f461,1f462,1f463,1f464,1f465,1f466,1f466-1f3fb,1f466-1f3fc,1f466-1f3fd,1f466-1f3fe,1f466-1f3ff,1f467,1f467-1f3fb,1f467-1f3fc,1f467-1f3fd,1f467-1f3fe,1f467-1f3ff,1f468,1f468-1f3fb,1f468-1f3fb-200d-1f33e,1f468-1f3fb-200d-1f373,1f468-1f3fb-200d-1f37c,1f468-1f3fb-200d-1f393,1f468-1f3fb-200d-1f3a4,1f468-1f3fb-200d-1f3a8,1f468-1f3fb-200d-1f3eb,1f468-1f3fb-200d-1f3ed,1f468-1f3fb-200d-1f4bb,1f468-1f3fb-200d-1f4bc,1f468-1f3fb-200d-1f527,1f468-1f3fb-200d-1f52c,1f468-1f3fb-200d-1f680,1f468-1f3fb-200d-1f692,1f468-1f3fb-200d-1f9af,1f468-1f3fb-200d-1f9b0,1f468-1f3fb-200d-1f9b1,1f468-1f3fb-200d-1f9b2,1f468-1f3fb-200d-1f9b3,1f468-1f3fb-200d-1f9bc,1f468-1f3fb-200d-1f9bd,1f468-1f3fb-200d-2695-fe0f,1f468-1f3fb-200d-2696-fe0f,1f468-1f3fb-200d-2708-fe0f,1f468-1f3fb-200d-2764-fe0f-200d-1f468-1f3fb,1f468-1f3fb-200d-2764-fe0f-200d-1f48b-200d-1f468-1f3fb,1f468-1f3fc,1f468-1f3fc-200d-1f33e,1f468-1f3fc-200d-1f373,1f468-1f3fc-200d-1f37c,1f468-1f3fc-200d-1f393,1f468-1f3fc-200d-1f3a4,1f468-1f3fc-200d-1f3a8,1f468-1f3fc-200d-1f3eb,1f468-1f3fc-200d-1f3ed,1f468-1f3fc-200d-1f4bb,1f468-1f3fc-200d-1f4bc,1f468-1f3fc-200d-1f527,1f468-1f3fc-200d-1f52c,1f468-1f3fc-200d-1f680,1f468-1f3fc-200d-1f692,1f468-1f3fc-200d-1f9af,1f468-1f3fc-200d-1f9b0,1f468-1f3fc-200d-1f9b1,1f468-1f3fc-200d-1f9b2,1f468-1f3fc-200d-1f9b3,1f468-1f3fc-200d-1f9bc,1f468-1f3fc-200d-1f9bd,1f468-1f3fc-200d-2695-fe0f,1f468-1f3fc-200d-2696-fe0f,1f468-1f3fc-200d-2708-fe0f,1f468-1f3fc-200d-2764-fe0f-200d-1f468-1f3fc,1f468-1f3fc-200d-2764-fe0f-200d-1f48b-200d-1f468-1f3fc,1f468-1f3fd,1f468-1f3fd-200d-1f33e,1f468-1f3fd-200d-1f373,1f468-1f3fd-200d-1f37c,1f468-1f3fd-200d-1f393,1f468-1f3fd-200d-1f3a4,1f468-1f3fd-200d-1f3a8,1f468-1f3fd-200d-1f3eb,1f468-1f3fd-200d-1f3ed,1f468-1f3fd-200d-1f4bb,1f468-1f3fd-200d-1f4bc,1f468-1f3fd-200d-1f527,1f468-1f3fd-200d-1f52c,1f468-1f3fd-200d-1f680,1f468-1f3fd-200d-1f692,1f468-1f3fd-200d-1f9af,1f468-1f3fd-200d-1f9b0,1f468-1f3fd-200d-1f9b1,1f468-1f3fd-200d-1f9b2,1f468-1f3fd-200d-1f9b3,1f468-1f3fd-200d-1f9bc,1f468-1f3fd-200d-1f9bd,1f468-1f3fd-200d-2695-fe0f,1f468-1f3fd-200d-2696-fe0f,1f468-1f3fd-200d-2708-fe0f,1f468-1f3fd-200d-2764-fe0f-200d-1f468-1f3fd,1f468-1f3fd-200d-2764-fe0f-200d-1f48b-200d-1f468-1f3fd,1f468-1f3fe,1f468-1f3fe-200d-1f33e,1f468-1f3fe-200d-1f373,1f468-1f3fe-200d-1f37c,1f468-1f3fe-200d-1f393,1f468-1f3fe-200d-1f3a4,1f468-1f3fe-200d-1f3a8,1f468-1f3fe-200d-1f3eb,1f468-1f3fe-200d-1f3ed,1f468-1f3fe-200d-1f4bb,1f468-1f3fe-200d-1f4bc,1f468-1f3fe-200d-1f527,1f468-1f3fe-200d-1f52c,1f468-1f3fe-200d-1f680,1f468-1f3fe-200d-1f692,1f468-1f3fe-200d-1f9af,1f468-1f3fe-200d-1f9b0,1f468-1f3fe-200d-1f9b1,1f468-1f3fe-200d-1f9b2,1f468-1f3fe-200d-1f9b3,1f468-1f3fe-200d-1f9bc,1f468-1f3fe-200d-1f9bd,1f468-1f3fe-200d-2695-fe0f,1f468-1f3fe-200d-2696-fe0f,1f468-1f3fe-200d-2708-fe0f,1f468-1f3fe-200d-2764-fe0f-200d-1f468-1f3fe,1f468-1f3fe-200d-2764-fe0f-200d-1f48b-200d-1f468-1f3fe,1f468-1f3ff,1f468-1f3ff-200d-1f33e,1f468-1f3ff-200d-1f373,1f468-1f3ff-200d-1f37c,1f468-1f3ff-200d-1f393,1f468-1f3ff-200d-1f3a4,1f468-1f3ff-200d-1f3a8,1f468-1f3ff-200d-1f3eb,1f468-1f3ff-200d-1f3ed,1f468-1f3ff-200d-1f4bb,1f468-1f3ff-200d-1f4bc,1f468-1f3ff-200d-1f527,1f468-1f3ff-200d-1f52c,1f468-1f3ff-200d-1f680,1f468-1f3ff-200d-1f692,1f468-1f3ff-200d-1f9af,1f468-1f3ff-200d-1f9b0,1f468-1f3ff-200d-1f9b1,1f468-1f3ff-200d-1f9b2,1f468-1f3ff-200d-1f9b3,1f468-1f3ff-200d-1f9bc,1f468-1f3ff-200d-1f9bd,1f468-1f3ff-200d-2695-fe0f,1f468-1f3ff-200d-2696-fe0f,1f468-1f3ff-200d-2708-fe0f,1f468-1f3ff-200d-2764-fe0f-200d-1f468-1f3ff,1f468-1f3ff-200d-2764-fe0f-200d-1f48b-200d-1f468-1f3ff,1f468-200d-1f33e,1f468-200d-1f373,1f468-200d-1f37c,1f468-200d-1f393,1f468-200d-1f3a4,1f468-200d-1f3a8,1f468-200d-1f3eb,1f468-200d-1f3ed,1f468-200d-1f466,1f468-200d-1f466-200d-1f466,1f468-200d-1f467,1f468-200d-1f467-200d-1f466,1f468-200d-1f467-200d-1f467,1f468-200d-1f468-200d-1f466,1f468-200d-1f468-200d-1f466-200d-1f466,1f468-200d-1f468-200d-1f467,1f468-200d-1f468-200d-1f467-200d-1f467,1f468-200d-1f469-200d-1f466,1f468-200d-1f469-200d-1f466-200d-1f466,1f468-200d-1f469-200d-1f467,1f468-200d-1f469-200d-1f467-200d-1f466,1f468-200d-1f469-200d-1f467-200d-1f467,1f468-200d-1f4bb,1f468-200d-1f4bc,1f468-200d-1f527,1f468-200d-1f52c,1f468-200d-1f680,1f468-200d-1f692,1f468-200d-1f9af,1f468-200d-1f9b0,1f468-200d-1f9b1,1f468-200d-1f9b2,1f468-200d-1f9b3,1f468-200d-1f9bc,1f468-200d-1f9bd,1f468-200d-2695-fe0f,1f468-200d-2696-fe0f,1f468-200d-2708-fe0f,1f468-200d-2764-fe0f-200d-1f468,1f468-200d-2764-fe0f-200d-1f48b-200d-1f468,1f469,1f469-1f3fb,1f469-1f3fb-200d-1f33e,1f469-1f3fb-200d-1f373,1f469-1f3fb-200d-1f37c,1f469-1f3fb-200d-1f393,1f469-1f3fb-200d-1f3a4,1f469-1f3fb-200d-1f3a8,1f469-1f3fb-200d-1f3eb,1f469-1f3fb-200d-1f3ed,1f469-1f3fb-200d-1f4bb,1f469-1f3fb-200d-1f4bc,1f469-1f3fb-200d-1f527,1f469-1f3fb-200d-1f52c,1f469-1f3fb-200d-1f680,1f469-1f3fb-200d-1f692,1f469-1f3fb-200d-1f9af,1f469-1f3fb-200d-1f9b0,1f469-1f3fb-200d-1f9b1,1f469-1f3fb-200d-1f9b2,1f469-1f3fb-200d-1f9b3,1f469-1f3fb-200d-1f9bc,1f469-1f3fb-200d-1f9bd,1f469-1f3fb-200d-2695-fe0f,1f469-1f3fb-200d-2696-fe0f,1f469-1f3fb-200d-2708-fe0f,1f469-1f3fb-200d-2764-fe0f-200d-1f468-1f3fb,1f469-1f3fb-200d-2764-fe0f-200d-1f469-1f3fb,1f469-1f3fb-200d-2764-fe0f-200d-1f48b-200d-1f468-1f3fb,1f469-1f3fb-200d-2764-fe0f-200d-1f48b-200d-1f469-1f3fb,1f469-1f3fc,1f469-1f3fc-200d-1f33e,1f469-1f3fc-200d-1f373,1f469-1f3fc-200d-1f37c,1f469-1f3fc-200d-1f393,1f469-1f3fc-200d-1f3a4,1f469-1f3fc-200d-1f3a8,1f469-1f3fc-200d-1f3eb,1f469-1f3fc-200d-1f3ed,1f469-1f3fc-200d-1f4bb,1f469-1f3fc-200d-1f4bc,1f469-1f3fc-200d-1f527,1f469-1f3fc-200d-1f52c,1f469-1f3fc-200d-1f680,1f469-1f3fc-200d-1f692,1f469-1f3fc-200d-1f9af,1f469-1f3fc-200d-1f9b0,1f469-1f3fc-200d-1f9b1,1f469-1f3fc-200d-1f9b2,1f469-1f3fc-200d-1f9b3,1f469-1f3fc-200d-1f9bc,1f469-1f3fc-200d-1f9bd,1f469-1f3fc-200d-2695-fe0f,1f469-1f3fc-200d-2696-fe0f,1f469-1f3fc-200d-2708-fe0f,1f469-1f3fc-200d-2764-fe0f-200d-1f468-1f3fc,1f469-1f3fc-200d-2764-fe0f-200d-1f469-1f3fc,1f469-1f3fc-200d-2764-fe0f-200d-1f48b-200d-1f468-1f3fc,1f469-1f3fc-200d-2764-fe0f-200d-1f48b-200d-1f469-1f3fc,1f469-1f3fd,1f469-1f3fd-200d-1f33e,1f469-1f3fd-200d-1f373,1f469-1f3fd-200d-1f37c,1f469-1f3fd-200d-1f393,1f469-1f3fd-200d-1f3a4,1f469-1f3fd-200d-1f3a8,1f469-1f3fd-200d-1f3eb,1f469-1f3fd-200d-1f3ed,1f469-1f3fd-200d-1f4bb,1f469-1f3fd-200d-1f4bc,1f469-1f3fd-200d-1f527,1f469-1f3fd-200d-1f52c,1f469-1f3fd-200d-1f680,1f469-1f3fd-200d-1f692,1f469-1f3fd-200d-1f9af,1f469-1f3fd-200d-1f9b0,1f469-1f3fd-200d-1f9b1,1f469-1f3fd-200d-1f9b2,1f469-1f3fd-200d-1f9b3,1f469-1f3fd-200d-1f9bc,1f469-1f3fd-200d-1f9bd,1f469-1f3fd-200d-2695-fe0f,1f469-1f3fd-200d-2696-fe0f,1f469-1f3fd-200d-2708-fe0f,1f469-1f3fd-200d-2764-fe0f-200d-1f468-1f3fd,1f469-1f3fd-200d-2764-fe0f-200d-1f469-1f3fd,1f469-1f3fd-200d-2764-fe0f-200d-1f48b-200d-1f468-1f3fd,1f469-1f3fd-200d-2764-fe0f-200d-1f48b-200d-1f469-1f3fd,1f469-1f3fe,1f469-1f3fe-200d-1f33e,1f469-1f3fe-200d-1f373,1f469-1f3fe-200d-1f37c,1f469-1f3fe-200d-1f393,1f469-1f3fe-200d-1f3a4,1f469-1f3fe-200d-1f3a8,1f469-1f3fe-200d-1f3eb,1f469-1f3fe-200d-1f3ed,1f469-1f3fe-200d-1f4bb,1f469-1f3fe-200d-1f4bc,1f469-1f3fe-200d-1f527,1f469-1f3fe-200d-1f52c,1f469-1f3fe-200d-1f680,1f469-1f3fe-200d-1f692,1f469-1f3fe-200d-1f9af,1f469-1f3fe-200d-1f9b0,1f469-1f3fe-200d-1f9b1,1f469-1f3fe-200d-1f9b2,1f469-1f3fe-200d-1f9b3,1f469-1f3fe-200d-1f9bc,1f469-1f3fe-200d-1f9bd,1f469-1f3fe-200d-2695-fe0f,1f469-1f3fe-200d-2696-fe0f,1f469-1f3fe-200d-2708-fe0f,1f469-1f3fe-200d-2764-fe0f-200d-1f468-1f3fe,1f469-1f3fe-200d-2764-fe0f-200d-1f469-1f3fe,1f469-1f3fe-200d-2764-fe0f-200d-1f48b-200d-1f468-1f3fe,1f469-1f3fe-200d-2764-fe0f-200d-1f48b-200d-1f469-1f3fe,1f469-1f3ff,1f469-1f3ff-200d-1f33e,1f469-1f3ff-200d-1f373,1f469-1f3ff-200d-1f37c,1f469-1f3ff-200d-1f393,1f469-1f3ff-200d-1f3a4,1f469-1f3ff-200d-1f3a8,1f469-1f3ff-200d-1f3eb,1f469-1f3ff-200d-1f3ed,1f469-1f3ff-200d-1f4bb,1f469-1f3ff-200d-1f4bc,1f469-1f3ff-200d-1f527,1f469-1f3ff-200d-1f52c,1f469-1f3ff-200d-1f680,1f469-1f3ff-200d-1f692,1f469-1f3ff-200d-1f9af,1f469-1f3ff-200d-1f9b0,1f469-1f3ff-200d-1f9b1,1f469-1f3ff-200d-1f9b2,1f469-1f3ff-200d-1f9b3,1f469-1f3ff-200d-1f9bc,1f469-1f3ff-200d-1f9bd,1f469-1f3ff-200d-2695-fe0f,1f469-1f3ff-200d-2696-fe0f,1f469-1f3ff-200d-2708-fe0f,1f469-1f3ff-200d-2764-fe0f-200d-1f468-1f3ff,1f469-1f3ff-200d-2764-fe0f-200d-1f469-1f3ff,1f469-1f3ff-200d-2764-fe0f-200d-1f48b-200d-1f468-1f3ff,1f469-1f3ff-200d-2764-fe0f-200d-1f48b-200d-1f469-1f3ff,1f469-200d-1f33e,1f469-200d-1f373,1f469-200d-1f37c,1f469-200d-1f393,1f469-200d-1f3a4,1f469-200d-1f3a8,1f469-200d-1f3eb,1f469-200d-1f3ed,1f469-200d-1f466,1f469-200d-1f466-200d-1f466,1f469-200d-1f467,1f469-200d-1f467-200d-1f466,1f469-200d-1f467-200d-1f467,1f469-200d-1f469-200d-1f466,1f469-200d-1f469-200d-1f466-200d-1f466,1f469-200d-1f469-200d-1f467,1f469-200d-1f469-200d-1f467-200d-1f467,1f469-200d-1f4bb,1f469-200d-1f4bc,1f469-200d-1f527,1f469-200d-1f52c,1f469-200d-1f680,1f469-200d-1f692,1f469-200d-1f9af,1f469-200d-1f9b0,1f469-200d-1f9b1,1f469-200d-1f9b2,1f469-200d-1f9b3,1f469-200d-1f9bc,1f469-200d-1f9bd,1f469-200d-2695-fe0f,1f469-200d-2696-fe0f,1f469-200d-2708-fe0f,1f469-200d-2764-fe0f-200d-1f468,1f469-200d-2764-fe0f-200d-1f469,1f469-200d-2764-fe0f-200d-1f48b-200d-1f468,1f469-200d-2764-fe0f-200d-1f48b-200d-1f469,1f46a,1f46b,1f46b-1f3fb,1f46b-1f3fc,1f46b-1f3fd,1f46b-1f3fe,1f46b-1f3ff,1f46c,1f46c-1f3fb,1f46c-1f3fc,1f46c-1f3fd,1f46c-1f3fe,1f46c-1f3ff,1f46d,1f46d-1f3fb,1f46d-1f3fc,1f46d-1f3fd,1f46d-1f3fe,1f46d-1f3ff,1f46e,1f46e-1f3fb,1f46e-1f3fb-200d-2640-fe0f,1f46e-1f3fb-200d-2642-fe0f,1f46e-1f3fc,1f46e-1f3fc-200d-2640-fe0f,1f46e-1f3fc-200d-2642-fe0f,1f46e-1f3fd,1f46e-1f3fd-200d-2640-fe0f,1f46e-1f3fd-200d-2642-fe0f,1f46e-1f3fe,1f46e-1f3fe-200d-2640-fe0f,1f46e-1f3fe-200d-2642-fe0f,1f46e-1f3ff,1f46e-1f3ff-200d-2640-fe0f,1f46e-1f3ff-200d-2642-fe0f,1f46e-200d-2640-fe0f,1f46e-200d-2642-fe0f,1f46f,1f46f-200d-2640-fe0f,1f46f-200d-2642-fe0f,1f470,1f470-1f3fb,1f470-1f3fb-200d-2640-fe0f,1f470-1f3fb-200d-2642-fe0f,1f470-1f3fc,1f470-1f3fc-200d-2640-fe0f,1f470-1f3fc-200d-2642-fe0f,1f470-1f3fd,1f470-1f3fd-200d-2640-fe0f,1f470-1f3fd-200d-2642-fe0f,1f470-1f3fe,1f470-1f3fe-200d-2640-fe0f,1f470-1f3fe-200d-2642-fe0f,1f470-1f3ff,1f470-1f3ff-200d-2640-fe0f,1f470-1f3ff-200d-2642-fe0f,1f470-200d-2640-fe0f,1f470-200d-2642-fe0f,1f471,1f471-1f3fb,1f471-1f3fb-200d-2640-fe0f,1f471-1f3fb-200d-2642-fe0f,1f471-1f3fc,1f471-1f3fc-200d-2640-fe0f,1f471-1f3fc-200d-2642-fe0f,1f471-1f3fd,1f471-1f3fd-200d-2640-fe0f,1f471-1f3fd-200d-2642-fe0f,1f471-1f3fe,1f471-1f3fe-200d-2640-fe0f,1f471-1f3fe-200d-2642-fe0f,1f471-1f3ff,1f471-1f3ff-200d-2640-fe0f,1f471-1f3ff-200d-2642-fe0f,1f471-200d-2640-fe0f,1f471-200d-2642-fe0f,1f472,1f472-1f3fb,1f472-1f3fc,1f472-1f3fd,1f472-1f3fe,1f472-1f3ff,1f473,1f473-1f3fb,1f473-1f3fb-200d-2640-fe0f,1f473-1f3fb-200d-2642-fe0f,1f473-1f3fc,1f473-1f3fc-200d-2640-fe0f,1f473-1f3fc-200d-2642-fe0f,1f473-1f3fd,1f473-1f3fd-200d-2640-fe0f,1f473-1f3fd-200d-2642-fe0f,1f473-1f3fe,1f473-1f3fe-200d-2640-fe0f,1f473-1f3fe-200d-2642-fe0f,1f473-1f3ff,1f473-1f3ff-200d-2640-fe0f,1f473-1f3ff-200d-2642-fe0f,1f473-200d-2640-fe0f,1f473-200d-2642-fe0f,1f474,1f474-1f3fb,1f474-1f3fc,1f474-1f3fd,1f474-1f3fe,1f474-1f3ff,1f475,1f475-1f3fb,1f475-1f3fc,1f475-1f3fd,1f475-1f3fe,1f475-1f3ff,1f476,1f476-1f3fb,1f476-1f3fc,1f476-1f3fd,1f476-1f3fe,1f476-1f3ff,1f477,1f477-1f3fb,1f477-1f3fb-200d-2640-fe0f,1f477-1f3fb-200d-2642-fe0f,1f477-1f3fc,1f477-1f3fc-200d-2640-fe0f,1f477-1f3fc-200d-2642-fe0f,1f477-1f3fd,1f477-1f3fd-200d-2640-fe0f,1f477-1f3fd-200d-2642-fe0f,1f477-1f3fe,1f477-1f3fe-200d-2640-fe0f,1f477-1f3fe-200d-2642-fe0f,1f477-1f3ff,1f477-1f3ff-200d-2640-fe0f,1f477-1f3ff-200d-2642-fe0f,1f477-200d-2640-fe0f,1f477-200d-2642-fe0f,1f478,1f478-1f3fb,1f478-1f3fc,1f478-1f3fd,1f478-1f3fe,1f478-1f3ff,1f479,1f47a,1f47b,1f47c,1f47c-1f3fb,1f47c-1f3fc,1f47c-1f3fd,1f47c-1f3fe,1f47c-1f3ff,1f47d,1f47e,1f47f,1f480,1f481,1f481-1f3fb,1f481-1f3fb-200d-2640-fe0f,1f481-1f3fb-200d-2642-fe0f,1f481-1f3fc,1f481-1f3fc-200d-2640-fe0f,1f481-1f3fc-200d-2642-fe0f,1f481-1f3fd,1f481-1f3fd-200d-2640-fe0f,1f481-1f3fd-200d-2642-fe0f,1f481-1f3fe,1f481-1f3fe-200d-2640-fe0f,1f481-1f3fe-200d-2642-fe0f,1f481-1f3ff,1f481-1f3ff-200d-2640-fe0f,1f481-1f3ff-200d-2642-fe0f,1f481-200d-2640-fe0f,1f481-200d-2642-fe0f,1f482,1f482-1f3fb,1f482-1f3fb-200d-2640-fe0f,1f482-1f3fb-200d-2642-fe0f,1f482-1f3fc,1f482-1f3fc-200d-2640-fe0f,1f482-1f3fc-200d-2642-fe0f,1f482-1f3fd,1f482-1f3fd-200d-2640-fe0f,1f482-1f3fd-200d-2642-fe0f,1f482-1f3fe,1f482-1f3fe-200d-2640-fe0f,1f482-1f3fe-200d-2642-fe0f,1f482-1f3ff,1f482-1f3ff-200d-2640-fe0f,1f482-1f3ff-200d-2642-fe0f,1f482-200d-2640-fe0f,1f482-200d-2642-fe0f,1f483,1f483-1f3fb,1f483-1f3fc,1f483-1f3fd,1f483-1f3fe,1f483-1f3ff,1f484,1f485,1f485-1f3fb,1f485-1f3fc,1f485-1f3fd,1f485-1f3fe,1f485-1f3ff,1f486,1f486-1f3fb,1f486-1f3fb-200d-2640-fe0f,1f486-1f3fb-200d-2642-fe0f,1f486-1f3fc,1f486-1f3fc-200d-2640-fe0f,1f486-1f3fc-200d-2642-fe0f,1f486-1f3fd,1f486-1f3fd-200d-2640-fe0f,1f486-1f3fd-200d-2642-fe0f,1f486-1f3fe,1f486-1f3fe-200d-2640-fe0f,1f486-1f3fe-200d-2642-fe0f,1f486-1f3ff,1f486-1f3ff-200d-2640-fe0f,1f486-1f3ff-200d-2642-fe0f,1f486-200d-2640-fe0f,1f486-200d-2642-fe0f,1f487,1f487-1f3fb,1f487-1f3fb-200d-2640-fe0f,1f487-1f3fb-200d-2642-fe0f,1f487-1f3fc,1f487-1f3fc-200d-2640-fe0f,1f487-1f3fc-200d-2642-fe0f,1f487-1f3fd,1f487-1f3fd-200d-2640-fe0f,1f487-1f3fd-200d-2642-fe0f,1f487-1f3fe,1f487-1f3fe-200d-2640-fe0f,1f487-1f3fe-200d-2642-fe0f,1f487-1f3ff,1f487-1f3ff-200d-2640-fe0f,1f487-1f3ff-200d-2642-fe0f,1f487-200d-2640-fe0f,1f487-200d-2642-fe0f,1f488,1f489,1f48a,1f48b,1f48c,1f48d,1f48e,1f48f,1f48f-1f3fb,1f48f-1f3fc,1f48f-1f3fd,1f48f-1f3fe,1f48f-1f3ff,1f490,1f491,1f491-1f3fb,1f491-1f3fc,1f491-1f3fd,1f491-1f3fe,1f491-1f3ff,1f492,1f493,1f494,1f495,1f496,1f497,1f498,1f499,1f49a,1f49b,1f49c,1f49d,1f49e,1f49f,1f4a0,1f4a1,1f4a2,1f4a3,1f4a4,1f4a5,1f4a6,1f4a7,1f4a8,1f4a9,1f4aa,1f4aa-1f3fb,1f4aa-1f3fc,1f4aa-1f3fd,1f4aa-1f3fe,1f4aa-1f3ff,1f4ab,1f4ac,1f4ad,1f4ae,1f4af,1f4b0,1f4b1,1f4b2,1f4b3,1f4b4,1f4b5,1f4b6,1f4b7,1f4b8,1f4b9,1f4ba,1f4bb,1f4bc,1f4bd,1f4be,1f4bf,1f4c0,1f4c1,1f4c2,1f4c3,1f4c4,1f4c5,1f4c6,1f4c7,1f4c8,1f4c9,1f4ca,1f4cb,1f4cc,1f4cd,1f4ce,1f4cf,1f4d0,1f4d1,1f4d2,1f4d3,1f4d4,1f4d5,1f4d6,1f4d7,1f4d8,1f4d9,1f4da,1f4db,1f4dc,1f4dd,1f4de,1f4df,1f4e0,1f4e1,1f4e2,1f4e3,1f4e4,1f4e5,1f4e6,1f4e7,1f4e8,1f4e9,1f4ea,1f4eb,1f4ec,1f4ed,1f4ee,1f4ef,1f4f0,1f4f1,1f4f2,1f4f3,1f4f4,1f4f5,1f4f6,1f4f7,1f4f8,1f4f9,1f4fa,1f4fb,1f4fc,1f4fd-fe0f,1f4ff,1f500,1f501,1f502,1f503,1f504,1f505,1f506,1f507,1f508,1f509,1f50a,1f50b,1f50c,1f50d,1f50e,1f50f,1f510,1f511,1f512,1f513,1f514,1f515,1f516,1f517,1f518,1f519,1f51a,1f51b,1f51c,1f51d,1f51e,1f51f,1f520,1f521,1f522,1f523,1f524,1f525,1f526,1f527,1f528,1f529,1f52a,1f52b,1f52c,1f52d,1f52e,1f52f,1f530,1f531,1f532,1f533,1f534,1f535,1f536,1f537,1f538,1f539,1f53a,1f53b,1f53c,1f53d,1f549-fe0f,1f54a-fe0f,1f54b,1f54c,1f54d,1f54e,1f550,1f551,1f552,1f553,1f554,1f555,1f556,1f557,1f558,1f559,1f55a,1f55b,1f55c,1f55d,1f55e,1f55f,1f560,1f561,1f562,1f563,1f564,1f565,1f566,1f567,1f56f-fe0f,1f570-fe0f,1f573-fe0f,1f574-1f3fb,1f574-1f3fc,1f574-1f3fd,1f574-1f3fe,1f574-1f3ff,1f574-fe0f,1f575-1f3fb,1f575-1f3fb-200d-2640-fe0f,1f575-1f3fb-200d-2642-fe0f,1f575-1f3fc,1f575-1f3fc-200d-2640-fe0f,1f575-1f3fc-200d-2642-fe0f,1f575-1f3fd,1f575-1f3fd-200d-2640-fe0f,1f575-1f3fd-200d-2642-fe0f,1f575-1f3fe,1f575-1f3fe-200d-2640-fe0f,1f575-1f3fe-200d-2642-fe0f,1f575-1f3ff,1f575-1f3ff-200d-2640-fe0f,1f575-1f3ff-200d-2642-fe0f,1f575-fe0f,1f575-fe0f-200d-2640-fe0f,1f575-fe0f-200d-2642-fe0f,1f576-fe0f,1f577-fe0f,1f578-fe0f,1f579-fe0f,1f57a,1f57a-1f3fb,1f57a-1f3fc,1f57a-1f3fd,1f57a-1f3fe,1f57a-1f3ff,1f587-fe0f,1f58a-fe0f,1f58b-fe0f,1f58c-fe0f,1f58d-fe0f,1f590-1f3fb,1f590-1f3fc,1f590-1f3fd,1f590-1f3fe,1f590-1f3ff,1f590-fe0f,1f595,1f595-1f3fb,1f595-1f3fc,1f595-1f3fd,1f595-1f3fe,1f595-1f3ff,1f596,1f596-1f3fb,1f596-1f3fc,1f596-1f3fd,1f596-1f3fe,1f596-1f3ff,1f5a4,1f5a5-fe0f,1f5a8-fe0f,1f5b1-fe0f,1f5b2-fe0f,1f5bc-fe0f,1f5c2-fe0f,1f5c3-fe0f,1f5c4-fe0f,1f5d1-fe0f,1f5d2-fe0f,1f5d3-fe0f,1f5dc-fe0f,1f5dd-fe0f,1f5de-fe0f,1f5e1-fe0f,1f5e3-fe0f,1f5e8-fe0f,1f5ef-fe0f,1f5f3-fe0f,1f5fa-fe0f,1f5fb,1f5fc,1f5fd,1f5fe,1f5ff,1f600,1f601,1f602,1f603,1f604,1f605,1f606,1f607,1f608,1f609,1f60a,1f60b,1f60c,1f60d,1f60e,1f60f,1f610,1f611,1f612,1f613,1f614,1f615,1f616,1f617,1f618,1f619,1f61a,1f61b,1f61c,1f61d,1f61e,1f61f,1f620,1f621,1f622,1f623,1f624,1f625,1f626,1f627,1f628,1f629,1f62a,1f62b,1f62c,1f62d,1f62e,1f62e-200d-1f4a8,1f62f,1f630,1f631,1f632,1f633,1f634,1f635,1f635-200d-1f4ab,1f636,1f636-200d-1f32b-fe0f,1f637,1f638,1f639,1f63a,1f63b,1f63c,1f63d,1f63e,1f63f,1f640,1f641,1f642,1f643,1f644,1f645,1f645-1f3fb,1f645-1f3fb-200d-2640-fe0f,1f645-1f3fb-200d-2642-fe0f,1f645-1f3fc,1f645-1f3fc-200d-2640-fe0f,1f645-1f3fc-200d-2642-fe0f,1f645-1f3fd,1f645-1f3fd-200d-2640-fe0f,1f645-1f3fd-200d-2642-fe0f,1f645-1f3fe,1f645-1f3fe-200d-2640-fe0f,1f645-1f3fe-200d-2642-fe0f,1f645-1f3ff,1f645-1f3ff-200d-2640-fe0f,1f645-1f3ff-200d-2642-fe0f,1f645-200d-2640-fe0f,1f645-200d-2642-fe0f,1f646,1f646-1f3fb,1f646-1f3fb-200d-2640-fe0f,1f646-1f3fb-200d-2642-fe0f,1f646-1f3fc,1f646-1f3fc-200d-2640-fe0f,1f646-1f3fc-200d-2642-fe0f,1f646-1f3fd,1f646-1f3fd-200d-2640-fe0f,1f646-1f3fd-200d-2642-fe0f,1f646-1f3fe,1f646-1f3fe-200d-2640-fe0f,1f646-1f3fe-200d-2642-fe0f,1f646-1f3ff,1f646-1f3ff-200d-2640-fe0f,1f646-1f3ff-200d-2642-fe0f,1f646-200d-2640-fe0f,1f646-200d-2642-fe0f,1f647,1f647-1f3fb,1f647-1f3fb-200d-2640-fe0f,1f647-1f3fb-200d-2642-fe0f,1f647-1f3fc,1f647-1f3fc-200d-2640-fe0f,1f647-1f3fc-200d-2642-fe0f,1f647-1f3fd,1f647-1f3fd-200d-2640-fe0f,1f647-1f3fd-200d-2642-fe0f,1f647-1f3fe,1f647-1f3fe-200d-2640-fe0f,1f647-1f3fe-200d-2642-fe0f,1f647-1f3ff,1f647-1f3ff-200d-2640-fe0f,1f647-1f3ff-200d-2642-fe0f,1f647-200d-2640-fe0f,1f647-200d-2642-fe0f,1f648,1f649,1f64a,1f64b,1f64b-1f3fb,1f64b-1f3fb-200d-2640-fe0f,1f64b-1f3fb-200d-2642-fe0f,1f64b-1f3fc,1f64b-1f3fc-200d-2640-fe0f,1f64b-1f3fc-200d-2642-fe0f,1f64b-1f3fd,1f64b-1f3fd-200d-2640-fe0f,1f64b-1f3fd-200d-2642-fe0f,1f64b-1f3fe,1f64b-1f3fe-200d-2640-fe0f,1f64b-1f3fe-200d-2642-fe0f,1f64b-1f3ff,1f64b-1f3ff-200d-2640-fe0f,1f64b-1f3ff-200d-2642-fe0f,1f64b-200d-2640-fe0f,1f64b-200d-2642-fe0f,1f64c,1f64c-1f3fb,1f64c-1f3fc,1f64c-1f3fd,1f64c-1f3fe,1f64c-1f3ff,1f64d,1f64d-1f3fb,1f64d-1f3fb-200d-2640-fe0f,1f64d-1f3fb-200d-2642-fe0f,1f64d-1f3fc,1f64d-1f3fc-200d-2640-fe0f,1f64d-1f3fc-200d-2642-fe0f,1f64d-1f3fd,1f64d-1f3fd-200d-2640-fe0f,1f64d-1f3fd-200d-2642-fe0f,1f64d-1f3fe,1f64d-1f3fe-200d-2640-fe0f,1f64d-1f3fe-200d-2642-fe0f,1f64d-1f3ff,1f64d-1f3ff-200d-2640-fe0f,1f64d-1f3ff-200d-2642-fe0f,1f64d-200d-2640-fe0f,1f64d-200d-2642-fe0f,1f64e,1f64e-1f3fb,1f64e-1f3fb-200d-2640-fe0f,1f64e-1f3fb-200d-2642-fe0f,1f64e-1f3fc,1f64e-1f3fc-200d-2640-fe0f,1f64e-1f3fc-200d-2642-fe0f,1f64e-1f3fd,1f64e-1f3fd-200d-2640-fe0f,1f64e-1f3fd-200d-2642-fe0f,1f64e-1f3fe,1f64e-1f3fe-200d-2640-fe0f,1f64e-1f3fe-200d-2642-fe0f,1f64e-1f3ff,1f64e-1f3ff-200d-2640-fe0f,1f64e-1f3ff-200d-2642-fe0f,1f64e-200d-2640-fe0f,1f64e-200d-2642-fe0f,1f64f,1f64f-1f3fb,1f64f-1f3fc,1f64f-1f3fd,1f64f-1f3fe,1f64f-1f3ff,1f680,1f681,1f682,1f683,1f684,1f685,1f686,1f687,1f688,1f689,1f68a,1f68b,1f68c,1f68d,1f68e,1f68f,1f690,1f691,1f692,1f693,1f694,1f695,1f696,1f697,1f698,1f699,1f69a,1f69b,1f69c,1f69d,1f69e,1f69f,1f6a0,1f6a1,1f6a2,1f6a3,1f6a3-1f3fb,1f6a3-1f3fb-200d-2640-fe0f,1f6a3-1f3fb-200d-2642-fe0f,1f6a3-1f3fc,1f6a3-1f3fc-200d-2640-fe0f,1f6a3-1f3fc-200d-2642-fe0f,1f6a3-1f3fd,1f6a3-1f3fd-200d-2640-fe0f,1f6a3-1f3fd-200d-2642-fe0f,1f6a3-1f3fe,1f6a3-1f3fe-200d-2640-fe0f,1f6a3-1f3fe-200d-2642-fe0f,1f6a3-1f3ff,1f6a3-1f3ff-200d-2640-fe0f,1f6a3-1f3ff-200d-2642-fe0f,1f6a3-200d-2640-fe0f,1f6a3-200d-2642-fe0f,1f6a4,1f6a5,1f6a6,1f6a7,1f6a8,1f6a9,1f6aa,1f6ab,1f6ac,1f6ad,1f6ae,1f6af,1f6b0,1f6b1,1f6b2,1f6b3,1f6b4,1f6b4-1f3fb,1f6b4-1f3fb-200d-2640-fe0f,1f6b4-1f3fb-200d-2642-fe0f,1f6b4-1f3fc,1f6b4-1f3fc-200d-2640-fe0f,1f6b4-1f3fc-200d-2642-fe0f,1f6b4-1f3fd,1f6b4-1f3fd-200d-2640-fe0f,1f6b4-1f3fd-200d-2642-fe0f,1f6b4-1f3fe,1f6b4-1f3fe-200d-2640-fe0f,1f6b4-1f3fe-200d-2642-fe0f,1f6b4-1f3ff,1f6b4-1f3ff-200d-2640-fe0f,1f6b4-1f3ff-200d-2642-fe0f,1f6b4-200d-2640-fe0f,1f6b4-200d-2642-fe0f,1f6b5,1f6b5-1f3fb,1f6b5-1f3fb-200d-2640-fe0f,1f6b5-1f3fb-200d-2642-fe0f,1f6b5-1f3fc,1f6b5-1f3fc-200d-2640-fe0f,1f6b5-1f3fc-200d-2642-fe0f,1f6b5-1f3fd,1f6b5-1f3fd-200d-2640-fe0f,1f6b5-1f3fd-200d-2642-fe0f,1f6b5-1f3fe,1f6b5-1f3fe-200d-2640-fe0f,1f6b5-1f3fe-200d-2642-fe0f,1f6b5-1f3ff,1f6b5-1f3ff-200d-2640-fe0f,1f6b5-1f3ff-200d-2642-fe0f,1f6b5-200d-2640-fe0f,1f6b5-200d-2642-fe0f,1f6b6,1f6b6-1f3fb,1f6b6-1f3fb-200d-2640-fe0f,1f6b6-1f3fb-200d-2642-fe0f,1f6b6-1f3fc,1f6b6-1f3fc-200d-2640-fe0f,1f6b6-1f3fc-200d-2642-fe0f,1f6b6-1f3fd,1f6b6-1f3fd-200d-2640-fe0f,1f6b6-1f3fd-200d-2642-fe0f,1f6b6-1f3fe,1f6b6-1f3fe-200d-2640-fe0f,1f6b6-1f3fe-200d-2642-fe0f,1f6b6-1f3ff,1f6b6-1f3ff-200d-2640-fe0f,1f6b6-1f3ff-200d-2642-fe0f,1f6b6-200d-2640-fe0f,1f6b6-200d-2642-fe0f,1f6b7,1f6b8,1f6b9,1f6ba,1f6bb,1f6bc,1f6bd,1f6be,1f6bf,1f6c0,1f6c0-1f3fb,1f6c0-1f3fc,1f6c0-1f3fd,1f6c0-1f3fe,1f6c0-1f3ff,1f6c1,1f6c2,1f6c3,1f6c4,1f6c5,1f6cb-fe0f,1f6cc,1f6cc-1f3fb,1f6cc-1f3fc,1f6cc-1f3fd,1f6cc-1f3fe,1f6cc-1f3ff,1f6cd-fe0f,1f6ce-fe0f,1f6cf-fe0f,1f6d0,1f6d1,1f6d2,1f6d5,1f6d6,1f6d7,1f6dc,1f6dd,1f6de,1f6df,1f6e0-fe0f,1f6e1-fe0f,1f6e2-fe0f,1f6e3-fe0f,1f6e4-fe0f,1f6e5-fe0f,1f6e9-fe0f,1f6eb,1f6ec,1f6f0-fe0f,1f6f3-fe0f,1f6f4,1f6f5,1f6f6,1f6f7,1f6f8,1f6f9,1f6fa,1f6fb,1f6fc,1f7e0,1f7e1,1f7e2,1f7e3,1f7e4,1f7e5,1f7e6,1f7e7,1f7e8,1f7e9,1f7ea,1f7eb,1f7f0,1f90c,1f90c-1f3fb,1f90c-1f3fc,1f90c-1f3fd,1f90c-1f3fe,1f90c-1f3ff,1f90d,1f90e,1f90f,1f90f-1f3fb,1f90f-1f3fc,1f90f-1f3fd,1f90f-1f3fe,1f90f-1f3ff,1f910,1f911,1f912,1f913,1f914,1f915,1f916,1f917,1f918,1f918-1f3fb,1f918-1f3fc,1f918-1f3fd,1f918-1f3fe,1f918-1f3ff,1f919,1f919-1f3fb,1f919-1f3fc,1f919-1f3fd,1f919-1f3fe,1f919-1f3ff,1f91a,1f91a-1f3fb,1f91a-1f3fc,1f91a-1f3fd,1f91a-1f3fe,1f91a-1f3ff,1f91b,1f91b-1f3fb,1f91b-1f3fc,1f91b-1f3fd,1f91b-1f3fe,1f91b-1f3ff,1f91c,1f91c-1f3fb,1f91c-1f3fc,1f91c-1f3fd,1f91c-1f3fe,1f91c-1f3ff,1f91d,1f91e,1f91e-1f3fb,1f91e-1f3fc,1f91e-1f3fd,1f91e-1f3fe,1f91e-1f3ff,1f91f,1f91f-1f3fb,1f91f-1f3fc,1f91f-1f3fd,1f91f-1f3fe,1f91f-1f3ff,1f920,1f921,1f922,1f923,1f924,1f925,1f926,1f926-1f3fb,1f926-1f3fb-200d-2640-fe0f,1f926-1f3fb-200d-2642-fe0f,1f926-1f3fc,1f926-1f3fc-200d-2640-fe0f,1f926-1f3fc-200d-2642-fe0f,1f926-1f3fd,1f926-1f3fd-200d-2640-fe0f,1f926-1f3fd-200d-2642-fe0f,1f926-1f3fe,1f926-1f3fe-200d-2640-fe0f,1f926-1f3fe-200d-2642-fe0f,1f926-1f3ff,1f926-1f3ff-200d-2640-fe0f,1f926-1f3ff-200d-2642-fe0f,1f926-200d-2640-fe0f,1f926-200d-2642-fe0f,1f927,1f928,1f929,1f92a,1f92b,1f92c,1f92d,1f92e,1f92f,1f930,1f930-1f3fb,1f930-1f3fc,1f930-1f3fd,1f930-1f3fe,1f930-1f3ff,1f931,1f931-1f3fb,1f931-1f3fc,1f931-1f3fd,1f931-1f3fe,1f931-1f3ff,1f932,1f932-1f3fb,1f932-1f3fc,1f932-1f3fd,1f932-1f3fe,1f932-1f3ff,1f933,1f933-1f3fb,1f933-1f3fc,1f933-1f3fd,1f933-1f3fe,1f933-1f3ff,1f934,1f934-1f3fb,1f934-1f3fc,1f934-1f3fd,1f934-1f3fe,1f934-1f3ff,1f935,1f935-1f3fb,1f935-1f3fb-200d-2640-fe0f,1f935-1f3fb-200d-2642-fe0f,1f935-1f3fc,1f935-1f3fc-200d-2640-fe0f,1f935-1f3fc-200d-2642-fe0f,1f935-1f3fd,1f935-1f3fd-200d-2640-fe0f,1f935-1f3fd-200d-2642-fe0f,1f935-1f3fe,1f935-1f3fe-200d-2640-fe0f,1f935-1f3fe-200d-2642-fe0f,1f935-1f3ff,1f935-1f3ff-200d-2640-fe0f,1f935-1f3ff-200d-2642-fe0f,1f935-200d-2640-fe0f,1f935-200d-2642-fe0f,1f936,1f936-1f3fb,1f936-1f3fc,1f936-1f3fd,1f936-1f3fe,1f936-1f3ff,1f937,1f937-1f3fb,1f937-1f3fb-200d-2640-fe0f,1f937-1f3fb-200d-2642-fe0f,1f937-1f3fc,1f937-1f3fc-200d-2640-fe0f,1f937-1f3fc-200d-2642-fe0f,1f937-1f3fd,1f937-1f3fd-200d-2640-fe0f,1f937-1f3fd-200d-2642-fe0f,1f937-1f3fe,1f937-1f3fe-200d-2640-fe0f,1f937-1f3fe-200d-2642-fe0f,1f937-1f3ff,1f937-1f3ff-200d-2640-fe0f,1f937-1f3ff-200d-2642-fe0f,1f937-200d-2640-fe0f,1f937-200d-2642-fe0f,1f938,1f938-1f3fb,1f938-1f3fb-200d-2640-fe0f,1f938-1f3fb-200d-2642-fe0f,1f938-1f3fc,1f938-1f3fc-200d-2640-fe0f,1f938-1f3fc-200d-2642-fe0f,1f938-1f3fd,1f938-1f3fd-200d-2640-fe0f,1f938-1f3fd-200d-2642-fe0f,1f938-1f3fe,1f938-1f3fe-200d-2640-fe0f,1f938-1f3fe-200d-2642-fe0f,1f938-1f3ff,1f938-1f3ff-200d-2640-fe0f,1f938-1f3ff-200d-2642-fe0f,1f938-200d-2640-fe0f,1f938-200d-2642-fe0f,1f939,1f939-1f3fb,1f939-1f3fb-200d-2640-fe0f,1f939-1f3fb-200d-2642-fe0f,1f939-1f3fc,1f939-1f3fc-200d-2640-fe0f,1f939-1f3fc-200d-2642-fe0f,1f939-1f3fd,1f939-1f3fd-200d-2640-fe0f,1f939-1f3fd-200d-2642-fe0f,1f939-1f3fe,1f939-1f3fe-200d-2640-fe0f,1f939-1f3fe-200d-2642-fe0f,1f939-1f3ff,1f939-1f3ff-200d-2640-fe0f,1f939-1f3ff-200d-2642-fe0f,1f939-200d-2640-fe0f,1f939-200d-2642-fe0f,1f93a,1f93c,1f93c-200d-2640-fe0f,1f93c-200d-2642-fe0f,1f93d,1f93d-1f3fb,1f93d-1f3fb-200d-2640-fe0f,1f93d-1f3fb-200d-2642-fe0f,1f93d-1f3fc,1f93d-1f3fc-200d-2640-fe0f,1f93d-1f3fc-200d-2642-fe0f,1f93d-1f3fd,1f93d-1f3fd-200d-2640-fe0f,1f93d-1f3fd-200d-2642-fe0f,1f93d-1f3fe,1f93d-1f3fe-200d-2640-fe0f,1f93d-1f3fe-200d-2642-fe0f,1f93d-1f3ff,1f93d-1f3ff-200d-2640-fe0f,1f93d-1f3ff-200d-2642-fe0f,1f93d-200d-2640-fe0f,1f93d-200d-2642-fe0f,1f93e,1f93e-1f3fb,1f93e-1f3fb-200d-2640-fe0f,1f93e-1f3fb-200d-2642-fe0f,1f93e-1f3fc,1f93e-1f3fc-200d-2640-fe0f,1f93e-1f3fc-200d-2642-fe0f,1f93e-1f3fd,1f93e-1f3fd-200d-2640-fe0f,1f93e-1f3fd-200d-2642-fe0f,1f93e-1f3fe,1f93e-1f3fe-200d-2640-fe0f,1f93e-1f3fe-200d-2642-fe0f,1f93e-1f3ff,1f93e-1f3ff-200d-2640-fe0f,1f93e-1f3ff-200d-2642-fe0f,1f93e-200d-2640-fe0f,1f93e-200d-2642-fe0f,1f93f,1f940,1f941,1f942,1f943,1f944,1f945,1f947,1f948,1f949,1f94a,1f94b,1f94c,1f94d,1f94e,1f94f,1f950,1f951,1f952,1f953,1f954,1f955,1f956,1f957,1f958,1f959,1f95a,1f95b,1f95c,1f95d,1f95e,1f95f,1f960,1f961,1f962,1f963,1f964,1f965,1f966,1f967,1f968,1f969,1f96a,1f96b,1f96c,1f96d,1f96e,1f96f,1f970,1f971,1f972,1f973,1f974,1f975,1f976,1f977,1f977-1f3fb,1f977-1f3fc,1f977-1f3fd,1f977-1f3fe,1f977-1f3ff,1f978,1f979,1f97a,1f97b,1f97c,1f97d,1f97e,1f97f,1f980,1f981,1f982,1f983,1f984,1f985,1f986,1f987,1f988,1f989,1f98a,1f98b,1f98c,1f98d,1f98e,1f98f,1f990,1f991,1f992,1f993,1f994,1f995,1f996,1f997,1f998,1f999,1f99a,1f99b,1f99c,1f99d,1f99e,1f99f,1f9a0,1f9a1,1f9a2,1f9a3,1f9a4,1f9a5,1f9a6,1f9a7,1f9a8,1f9a9,1f9aa,1f9ab,1f9ac,1f9ad,1f9ae,1f9af,1f9b4,1f9b5,1f9b5-1f3fb,1f9b5-1f3fc,1f9b5-1f3fd,1f9b5-1f3fe,1f9b5-1f3ff,1f9b6,1f9b6-1f3fb,1f9b6-1f3fc,1f9b6-1f3fd,1f9b6-1f3fe,1f9b6-1f3ff,1f9b7,1f9b8,1f9b8-1f3fb,1f9b8-1f3fb-200d-2640-fe0f,1f9b8-1f3fb-200d-2642-fe0f,1f9b8-1f3fc,1f9b8-1f3fc-200d-2640-fe0f,1f9b8-1f3fc-200d-2642-fe0f,1f9b8-1f3fd,1f9b8-1f3fd-200d-2640-fe0f,1f9b8-1f3fd-200d-2642-fe0f,1f9b8-1f3fe,1f9b8-1f3fe-200d-2640-fe0f,1f9b8-1f3fe-200d-2642-fe0f,1f9b8-1f3ff,1f9b8-1f3ff-200d-2640-fe0f,1f9b8-1f3ff-200d-2642-fe0f,1f9b8-200d-2640-fe0f,1f9b8-200d-2642-fe0f,1f9b9,1f9b9-1f3fb,1f9b9-1f3fb-200d-2640-fe0f,1f9b9-1f3fb-200d-2642-fe0f,1f9b9-1f3fc,1f9b9-1f3fc-200d-2640-fe0f,1f9b9-1f3fc-200d-2642-fe0f,1f9b9-1f3fd,1f9b9-1f3fd-200d-2640-fe0f,1f9b9-1f3fd-200d-2642-fe0f,1f9b9-1f3fe,1f9b9-1f3fe-200d-2640-fe0f,1f9b9-1f3fe-200d-2642-fe0f,1f9b9-1f3ff,1f9b9-1f3ff-200d-2640-fe0f,1f9b9-1f3ff-200d-2642-fe0f,1f9b9-200d-2640-fe0f,1f9b9-200d-2642-fe0f,1f9ba,1f9bb,1f9bb-1f3fb,1f9bb-1f3fc,1f9bb-1f3fd,1f9bb-1f3fe,1f9bb-1f3ff,1f9bc,1f9bd,1f9be,1f9bf,1f9c0,1f9c1,1f9c2,1f9c3,1f9c4,1f9c5,1f9c6,1f9c7,1f9c8,1f9c9,1f9ca,1f9cb,1f9cc,1f9cd,1f9cd-1f3fb,1f9cd-1f3fb-200d-2640-fe0f,1f9cd-1f3fb-200d-2642-fe0f,1f9cd-1f3fc,1f9cd-1f3fc-200d-2640-fe0f,1f9cd-1f3fc-200d-2642-fe0f,1f9cd-1f3fd,1f9cd-1f3fd-200d-2640-fe0f,1f9cd-1f3fd-200d-2642-fe0f,1f9cd-1f3fe,1f9cd-1f3fe-200d-2640-fe0f,1f9cd-1f3fe-200d-2642-fe0f,1f9cd-1f3ff,1f9cd-1f3ff-200d-2640-fe0f,1f9cd-1f3ff-200d-2642-fe0f,1f9cd-200d-2640-fe0f,1f9cd-200d-2642-fe0f,1f9ce,1f9ce-1f3fb,1f9ce-1f3fb-200d-2640-fe0f,1f9ce-1f3fb-200d-2642-fe0f,1f9ce-1f3fc,1f9ce-1f3fc-200d-2640-fe0f,1f9ce-1f3fc-200d-2642-fe0f,1f9ce-1f3fd,1f9ce-1f3fd-200d-2640-fe0f,1f9ce-1f3fd-200d-2642-fe0f,1f9ce-1f3fe,1f9ce-1f3fe-200d-2640-fe0f,1f9ce-1f3fe-200d-2642-fe0f,1f9ce-1f3ff,1f9ce-1f3ff-200d-2640-fe0f,1f9ce-1f3ff-200d-2642-fe0f,1f9ce-200d-2640-fe0f,1f9ce-200d-2642-fe0f,1f9cf,1f9cf-1f3fb,1f9cf-1f3fb-200d-2640-fe0f,1f9cf-1f3fb-200d-2642-fe0f,1f9cf-1f3fc,1f9cf-1f3fc-200d-2640-fe0f,1f9cf-1f3fc-200d-2642-fe0f,1f9cf-1f3fd,1f9cf-1f3fd-200d-2640-fe0f,1f9cf-1f3fd-200d-2642-fe0f,1f9cf-1f3fe,1f9cf-1f3fe-200d-2640-fe0f,1f9cf-1f3fe-200d-2642-fe0f,1f9cf-1f3ff,1f9cf-1f3ff-200d-2640-fe0f,1f9cf-1f3ff-200d-2642-fe0f,1f9cf-200d-2640-fe0f,1f9cf-200d-2642-fe0f,1f9d0,1f9d1,1f9d1-1f3fb,1f9d1-1f3fb-200d-1f33e,1f9d1-1f3fb-200d-1f373,1f9d1-1f3fb-200d-1f37c,1f9d1-1f3fb-200d-1f384,1f9d1-1f3fb-200d-1f393,1f9d1-1f3fb-200d-1f3a4,1f9d1-1f3fb-200d-1f3a8,1f9d1-1f3fb-200d-1f3eb,1f9d1-1f3fb-200d-1f3ed,1f9d1-1f3fb-200d-1f4bb,1f9d1-1f3fb-200d-1f4bc,1f9d1-1f3fb-200d-1f527,1f9d1-1f3fb-200d-1f52c,1f9d1-1f3fb-200d-1f680,1f9d1-1f3fb-200d-1f692,1f9d1-1f3fb-200d-1f91d-200d-1f9d1-1f3fb,1f9d1-1f3fb-200d-1f9af,1f9d1-1f3fb-200d-1f9b0,1f9d1-1f3fb-200d-1f9b1,1f9d1-1f3fb-200d-1f9b2,1f9d1-1f3fb-200d-1f9b3,1f9d1-1f3fb-200d-1f9bc,1f9d1-1f3fb-200d-1f9bd,1f9d1-1f3fb-200d-2695-fe0f,1f9d1-1f3fb-200d-2696-fe0f,1f9d1-1f3fb-200d-2708-fe0f,1f9d1-1f3fc,1f9d1-1f3fc-200d-1f33e,1f9d1-1f3fc-200d-1f373,1f9d1-1f3fc-200d-1f37c,1f9d1-1f3fc-200d-1f384,1f9d1-1f3fc-200d-1f393,1f9d1-1f3fc-200d-1f3a4,1f9d1-1f3fc-200d-1f3a8,1f9d1-1f3fc-200d-1f3eb,1f9d1-1f3fc-200d-1f3ed,1f9d1-1f3fc-200d-1f4bb,1f9d1-1f3fc-200d-1f4bc,1f9d1-1f3fc-200d-1f527,1f9d1-1f3fc-200d-1f52c,1f9d1-1f3fc-200d-1f680,1f9d1-1f3fc-200d-1f692,1f9d1-1f3fc-200d-1f91d-200d-1f9d1-1f3fc,1f9d1-1f3fc-200d-1f9af,1f9d1-1f3fc-200d-1f9b0,1f9d1-1f3fc-200d-1f9b1,1f9d1-1f3fc-200d-1f9b2,1f9d1-1f3fc-200d-1f9b3,1f9d1-1f3fc-200d-1f9bc,1f9d1-1f3fc-200d-1f9bd,1f9d1-1f3fc-200d-2695-fe0f,1f9d1-1f3fc-200d-2696-fe0f,1f9d1-1f3fc-200d-2708-fe0f,1f9d1-1f3fd,1f9d1-1f3fd-200d-1f33e,1f9d1-1f3fd-200d-1f373,1f9d1-1f3fd-200d-1f37c,1f9d1-1f3fd-200d-1f384,1f9d1-1f3fd-200d-1f393,1f9d1-1f3fd-200d-1f3a4,1f9d1-1f3fd-200d-1f3a8,1f9d1-1f3fd-200d-1f3eb,1f9d1-1f3fd-200d-1f3ed,1f9d1-1f3fd-200d-1f4bb,1f9d1-1f3fd-200d-1f4bc,1f9d1-1f3fd-200d-1f527,1f9d1-1f3fd-200d-1f52c,1f9d1-1f3fd-200d-1f680,1f9d1-1f3fd-200d-1f692,1f9d1-1f3fd-200d-1f91d-200d-1f9d1-1f3fd,1f9d1-1f3fd-200d-1f9af,1f9d1-1f3fd-200d-1f9b0,1f9d1-1f3fd-200d-1f9b1,1f9d1-1f3fd-200d-1f9b2,1f9d1-1f3fd-200d-1f9b3,1f9d1-1f3fd-200d-1f9bc,1f9d1-1f3fd-200d-1f9bd,1f9d1-1f3fd-200d-2695-fe0f,1f9d1-1f3fd-200d-2696-fe0f,1f9d1-1f3fd-200d-2708-fe0f,1f9d1-1f3fe,1f9d1-1f3fe-200d-1f33e,1f9d1-1f3fe-200d-1f373,1f9d1-1f3fe-200d-1f37c,1f9d1-1f3fe-200d-1f384,1f9d1-1f3fe-200d-1f393,1f9d1-1f3fe-200d-1f3a4,1f9d1-1f3fe-200d-1f3a8,1f9d1-1f3fe-200d-1f3eb,1f9d1-1f3fe-200d-1f3ed,1f9d1-1f3fe-200d-1f4bb,1f9d1-1f3fe-200d-1f4bc,1f9d1-1f3fe-200d-1f527,1f9d1-1f3fe-200d-1f52c,1f9d1-1f3fe-200d-1f680,1f9d1-1f3fe-200d-1f692,1f9d1-1f3fe-200d-1f91d-200d-1f9d1-1f3fe,1f9d1-1f3fe-200d-1f9af,1f9d1-1f3fe-200d-1f9b0,1f9d1-1f3fe-200d-1f9b1,1f9d1-1f3fe-200d-1f9b2,1f9d1-1f3fe-200d-1f9b3,1f9d1-1f3fe-200d-1f9bc,1f9d1-1f3fe-200d-1f9bd,1f9d1-1f3fe-200d-2695-fe0f,1f9d1-1f3fe-200d-2696-fe0f,1f9d1-1f3fe-200d-2708-fe0f,1f9d1-1f3ff,1f9d1-1f3ff-200d-1f33e,1f9d1-1f3ff-200d-1f373,1f9d1-1f3ff-200d-1f37c,1f9d1-1f3ff-200d-1f384,1f9d1-1f3ff-200d-1f393,1f9d1-1f3ff-200d-1f3a4,1f9d1-1f3ff-200d-1f3a8,1f9d1-1f3ff-200d-1f3eb,1f9d1-1f3ff-200d-1f3ed,1f9d1-1f3ff-200d-1f4bb,1f9d1-1f3ff-200d-1f4bc,1f9d1-1f3ff-200d-1f527,1f9d1-1f3ff-200d-1f52c,1f9d1-1f3ff-200d-1f680,1f9d1-1f3ff-200d-1f692,1f9d1-1f3ff-200d-1f91d-200d-1f9d1-1f3ff,1f9d1-1f3ff-200d-1f9af,1f9d1-1f3ff-200d-1f9b0,1f9d1-1f3ff-200d-1f9b1,1f9d1-1f3ff-200d-1f9b2,1f9d1-1f3ff-200d-1f9b3,1f9d1-1f3ff-200d-1f9bc,1f9d1-1f3ff-200d-1f9bd,1f9d1-1f3ff-200d-2695-fe0f,1f9d1-1f3ff-200d-2696-fe0f,1f9d1-1f3ff-200d-2708-fe0f,1f9d1-200d-1f33e,1f9d1-200d-1f373,1f9d1-200d-1f37c,1f9d1-200d-1f384,1f9d1-200d-1f393,1f9d1-200d-1f3a4,1f9d1-200d-1f3a8,1f9d1-200d-1f3eb,1f9d1-200d-1f3ed,1f9d1-200d-1f4bb,1f9d1-200d-1f4bc,1f9d1-200d-1f527,1f9d1-200d-1f52c,1f9d1-200d-1f680,1f9d1-200d-1f692,1f9d1-200d-1f91d-200d-1f9d1,1f9d1-200d-1f9af,1f9d1-200d-1f9b0,1f9d1-200d-1f9b1,1f9d1-200d-1f9b2,1f9d1-200d-1f9b3,1f9d1-200d-1f9bc,1f9d1-200d-1f9bd,1f9d1-200d-2695-fe0f,1f9d1-200d-2696-fe0f,1f9d1-200d-2708-fe0f,1f9d2,1f9d2-1f3fb,1f9d2-1f3fc,1f9d2-1f3fd,1f9d2-1f3fe,1f9d2-1f3ff,1f9d3,1f9d3-1f3fb,1f9d3-1f3fc,1f9d3-1f3fd,1f9d3-1f3fe,1f9d3-1f3ff,1f9d4,1f9d4-1f3fb,1f9d4-1f3fb-200d-2640-fe0f,1f9d4-1f3fb-200d-2642-fe0f,1f9d4-1f3fc,1f9d4-1f3fc-200d-2640-fe0f,1f9d4-1f3fc-200d-2642-fe0f,1f9d4-1f3fd,1f9d4-1f3fd-200d-2640-fe0f,1f9d4-1f3fd-200d-2642-fe0f,1f9d4-1f3fe,1f9d4-1f3fe-200d-2640-fe0f,1f9d4-1f3fe-200d-2642-fe0f,1f9d4-1f3ff,1f9d4-1f3ff-200d-2640-fe0f,1f9d4-1f3ff-200d-2642-fe0f,1f9d4-200d-2640-fe0f,1f9d4-200d-2642-fe0f,1f9d5,1f9d5-1f3fb,1f9d5-1f3fc,1f9d5-1f3fd,1f9d5-1f3fe,1f9d5-1f3ff,1f9d6,1f9d6-1f3fb,1f9d6-1f3fb-200d-2640-fe0f,1f9d6-1f3fb-200d-2642-fe0f,1f9d6-1f3fc,1f9d6-1f3fc-200d-2640-fe0f,1f9d6-1f3fc-200d-2642-fe0f,1f9d6-1f3fd,1f9d6-1f3fd-200d-2640-fe0f,1f9d6-1f3fd-200d-2642-fe0f,1f9d6-1f3fe,1f9d6-1f3fe-200d-2640-fe0f,1f9d6-1f3fe-200d-2642-fe0f,1f9d6-1f3ff,1f9d6-1f3ff-200d-2640-fe0f,1f9d6-1f3ff-200d-2642-fe0f,1f9d6-200d-2640-fe0f,1f9d6-200d-2642-fe0f,1f9d7,1f9d7-1f3fb,1f9d7-1f3fb-200d-2640-fe0f,1f9d7-1f3fb-200d-2642-fe0f,1f9d7-1f3fc,1f9d7-1f3fc-200d-2640-fe0f,1f9d7-1f3fc-200d-2642-fe0f,1f9d7-1f3fd,1f9d7-1f3fd-200d-2640-fe0f,1f9d7-1f3fd-200d-2642-fe0f,1f9d7-1f3fe,1f9d7-1f3fe-200d-2640-fe0f,1f9d7-1f3fe-200d-2642-fe0f,1f9d7-1f3ff,1f9d7-1f3ff-200d-2640-fe0f,1f9d7-1f3ff-200d-2642-fe0f,1f9d7-200d-2640-fe0f,1f9d7-200d-2642-fe0f,1f9d8,1f9d8-1f3fb,1f9d8-1f3fb-200d-2640-fe0f,1f9d8-1f3fb-200d-2642-fe0f,1f9d8-1f3fc,1f9d8-1f3fc-200d-2640-fe0f,1f9d8-1f3fc-200d-2642-fe0f,1f9d8-1f3fd,1f9d8-1f3fd-200d-2640-fe0f,1f9d8-1f3fd-200d-2642-fe0f,1f9d8-1f3fe,1f9d8-1f3fe-200d-2640-fe0f,1f9d8-1f3fe-200d-2642-fe0f,1f9d8-1f3ff,1f9d8-1f3ff-200d-2640-fe0f,1f9d8-1f3ff-200d-2642-fe0f,1f9d8-200d-2640-fe0f,1f9d8-200d-2642-fe0f,1f9d9,1f9d9-1f3fb,1f9d9-1f3fb-200d-2640-fe0f,1f9d9-1f3fb-200d-2642-fe0f,1f9d9-1f3fc,1f9d9-1f3fc-200d-2640-fe0f,1f9d9-1f3fc-200d-2642-fe0f,1f9d9-1f3fd,1f9d9-1f3fd-200d-2640-fe0f,1f9d9-1f3fd-200d-2642-fe0f,1f9d9-1f3fe,1f9d9-1f3fe-200d-2640-fe0f,1f9d9-1f3fe-200d-2642-fe0f,1f9d9-1f3ff,1f9d9-1f3ff-200d-2640-fe0f,1f9d9-1f3ff-200d-2642-fe0f,1f9d9-200d-2640-fe0f,1f9d9-200d-2642-fe0f,1f9da,1f9da-1f3fb,1f9da-1f3fb-200d-2640-fe0f,1f9da-1f3fb-200d-2642-fe0f,1f9da-1f3fc,1f9da-1f3fc-200d-2640-fe0f,1f9da-1f3fc-200d-2642-fe0f,1f9da-1f3fd,1f9da-1f3fd-200d-2640-fe0f,1f9da-1f3fd-200d-2642-fe0f,1f9da-1f3fe,1f9da-1f3fe-200d-2640-fe0f,1f9da-1f3fe-200d-2642-fe0f,1f9da-1f3ff,1f9da-1f3ff-200d-2640-fe0f,1f9da-1f3ff-200d-2642-fe0f,1f9da-200d-2640-fe0f,1f9da-200d-2642-fe0f,1f9db,1f9db-1f3fb,1f9db-1f3fb-200d-2640-fe0f,1f9db-1f3fb-200d-2642-fe0f,1f9db-1f3fc,1f9db-1f3fc-200d-2640-fe0f,1f9db-1f3fc-200d-2642-fe0f,1f9db-1f3fd,1f9db-1f3fd-200d-2640-fe0f,1f9db-1f3fd-200d-2642-fe0f,1f9db-1f3fe,1f9db-1f3fe-200d-2640-fe0f,1f9db-1f3fe-200d-2642-fe0f,1f9db-1f3ff,1f9db-1f3ff-200d-2640-fe0f,1f9db-1f3ff-200d-2642-fe0f,1f9db-200d-2640-fe0f,1f9db-200d-2642-fe0f,1f9dc,1f9dc-1f3fb,1f9dc-1f3fb-200d-2640-fe0f,1f9dc-1f3fb-200d-2642-fe0f,1f9dc-1f3fc,1f9dc-1f3fc-200d-2640-fe0f,1f9dc-1f3fc-200d-2642-fe0f,1f9dc-1f3fd,1f9dc-1f3fd-200d-2640-fe0f,1f9dc-1f3fd-200d-2642-fe0f,1f9dc-1f3fe,1f9dc-1f3fe-200d-2640-fe0f,1f9dc-1f3fe-200d-2642-fe0f,1f9dc-1f3ff,1f9dc-1f3ff-200d-2640-fe0f,1f9dc-1f3ff-200d-2642-fe0f,1f9dc-200d-2640-fe0f,1f9dc-200d-2642-fe0f,1f9dd,1f9dd-1f3fb,1f9dd-1f3fb-200d-2640-fe0f,1f9dd-1f3fb-200d-2642-fe0f,1f9dd-1f3fc,1f9dd-1f3fc-200d-2640-fe0f,1f9dd-1f3fc-200d-2642-fe0f,1f9dd-1f3fd,1f9dd-1f3fd-200d-2640-fe0f,1f9dd-1f3fd-200d-2642-fe0f,1f9dd-1f3fe,1f9dd-1f3fe-200d-2640-fe0f,1f9dd-1f3fe-200d-2642-fe0f,1f9dd-1f3ff,1f9dd-1f3ff-200d-2640-fe0f,1f9dd-1f3ff-200d-2642-fe0f,1f9dd-200d-2640-fe0f,1f9dd-200d-2642-fe0f,1f9de,1f9de-200d-2640-fe0f,1f9de-200d-2642-fe0f,1f9df,1f9df-200d-2640-fe0f,1f9df-200d-2642-fe0f,1f9e0,1f9e1,1f9e2,1f9e3,1f9e4,1f9e5,1f9e6,1f9e7,1f9e8,1f9e9,1f9ea,1f9eb,1f9ec,1f9ed,1f9ee,1f9ef,1f9f0,1f9f1,1f9f2,1f9f3,1f9f4,1f9f5,1f9f6,1f9f7,1f9f8,1f9f9,1f9fa,1f9fb,1f9fc,1f9fd,1f9fe,1f9ff,1fa70,1fa71,1fa72,1fa73,1fa74,1fa75,1fa76,1fa77,1fa78,1fa79,1fa7a,1fa7b,1fa7c,1fa80,1fa81,1fa82,1fa83,1fa84,1fa85,1fa86,1fa87,1fa88,1fa90,1fa91,1fa92,1fa93,1fa94,1fa95,1fa96,1fa97,1fa98,1fa99,1fa9a,1fa9b,1fa9c,1fa9d,1fa9e,1fa9f,1faa0,1faa1,1faa2,1faa3,1faa4,1faa5,1faa6,1faa7,1faa8,1faa9,1faaa,1faab,1faac,1faad,1faae,1faaf,1fab0,1fab1,1fab2,1fab3,1fab4,1fab5,1fab6,1fab7,1fab8,1fab9,1faba,1fabb,1fabc,1fabd,1fabf,1fac0,1fac1,1fac2,1fac3,1fac3-1f3fb,1fac3-1f3fc,1fac3-1f3fd,1fac3-1f3fe,1fac3-1f3ff,1fac4,1fac4-1f3fb,1fac4-1f3fc,1fac4-1f3fd,1fac4-1f3fe,1fac4-1f3ff,1fac5,1fac5-1f3fb,1fac5-1f3fc,1fac5-1f3fd,1fac5-1f3fe,1fac5-1f3ff,1face,1facf,1fad0,1fad1,1fad2,1fad3,1fad4,1fad5,1fad6,1fad7,1fad8,1fad9,1fada,1fadb,1fae0,1fae1,1fae2,1fae3,1fae4,1fae5,1fae6,1fae7,1fae8,1faf0,1faf0-1f3fb,1faf0-1f3fc,1faf0-1f3fd,1faf0-1f3fe,1faf0-1f3ff,1faf1,1faf1-1f3fb,1faf1-1f3fc,1faf1-1f3fd,1faf1-1f3fe,1faf1-1f3ff,1faf2,1faf2-1f3fb,1faf2-1f3fc,1faf2-1f3fd,1faf2-1f3fe,1faf2-1f3ff,1faf3,1faf3-1f3fb,1faf3-1f3fc,1faf3-1f3fd,1faf3-1f3fe,1faf3-1f3ff,1faf4,1faf4-1f3fb,1faf4-1f3fc,1faf4-1f3fd,1faf4-1f3fe,1faf4-1f3ff,1faf5,1faf5-1f3fb,1faf5-1f3fc,1faf5-1f3fd,1faf5-1f3fe,1faf5-1f3ff,1faf6,1faf6-1f3fb,1faf6-1f3fc,1faf6-1f3fd,1faf6-1f3fe,1faf6-1f3ff,1faf7,1faf7-1f3fb,1faf7-1f3fc,1faf7-1f3fd,1faf7-1f3fe,1faf7-1f3ff,1faf8,1faf8-1f3fb,1faf8-1f3fc,1faf8-1f3fd,1faf8-1f3fe,1faf8-1f3ff,203c-fe0f,2049-fe0f,2122-fe0f,2139-fe0f,2194-fe0f,2195-fe0f,2196-fe0f,2197-fe0f,2198-fe0f,2199-fe0f,21a9-fe0f,21aa-fe0f,23-fe0f-20e3,231a,231b,2328-fe0f,23cf-fe0f,23e9,23ea,23eb,23ec,23ed-fe0f,23ee-fe0f,23ef-fe0f,23f0,23f1-fe0f,23f2-fe0f,23f3,23f8-fe0f,23f9-fe0f,23fa-fe0f,24c2-fe0f,25aa-fe0f,25ab-fe0f,25b6-fe0f,25c0-fe0f,25fb-fe0f,25fc-fe0f,25fd,25fe,2600-fe0f,2601-fe0f,2602-fe0f,2603-fe0f,2604-fe0f,260e-fe0f,2611-fe0f,2614,2615,2618-fe0f,261d-1f3fb,261d-1f3fc,261d-1f3fd,261d-1f3fe,261d-1f3ff,261d-fe0f,2620-fe0f,2622-fe0f,2623-fe0f,2626-fe0f,262a-fe0f,262e-fe0f,262f-fe0f,2638-fe0f,2639-fe0f,263a-fe0f,2640-fe0f,2642-fe0f,2648,2649,264a,264b,264c,264d,264e,264f,2650,2651,2652,2653,265f-fe0f,2660-fe0f,2663-fe0f,2665-fe0f,2666-fe0f,2668-fe0f,267b-fe0f,267e-fe0f,267f,2692-fe0f,2693,2694-fe0f,2695-fe0f,2696-fe0f,2697-fe0f,2699-fe0f,269b-fe0f,269c-fe0f,26a0-fe0f,26a1,26a7,26a7-fe0f,26aa,26ab,26b0-fe0f,26b1-fe0f,26bd,26be,26c4,26c5,26c8-fe0f,26ce,26cf-fe0f,26d1-fe0f,26d3-fe0f,26d4,26e9-fe0f,26ea,26f0-fe0f,26f1-fe0f,26f2,26f3,26f4-fe0f,26f5,26f7-fe0f,26f8-fe0f,26f9-1f3fb,26f9-1f3fb-200d-2640-fe0f,26f9-1f3fb-200d-2642-fe0f,26f9-1f3fc,26f9-1f3fc-200d-2640-fe0f,26f9-1f3fc-200d-2642-fe0f,26f9-1f3fd,26f9-1f3fd-200d-2640-fe0f,26f9-1f3fd-200d-2642-fe0f,26f9-1f3fe,26f9-1f3fe-200d-2640-fe0f,26f9-1f3fe-200d-2642-fe0f,26f9-1f3ff,26f9-1f3ff-200d-2640-fe0f,26f9-1f3ff-200d-2642-fe0f,26f9-fe0f,26f9-fe0f-200d-2640-fe0f,26f9-fe0f-200d-2642-fe0f,26fa,26fd,2702-fe0f,2705,2708-fe0f,2709-fe0f,270a,270a-1f3fb,270a-1f3fc,270a-1f3fd,270a-1f3fe,270a-1f3ff,270b,270b-1f3fb,270b-1f3fc,270b-1f3fd,270b-1f3fe,270b-1f3ff,270c-1f3fb,270c-1f3fc,270c-1f3fd,270c-1f3fe,270c-1f3ff,270c-fe0f,270d-1f3fb,270d-1f3fc,270d-1f3fd,270d-1f3fe,270d-1f3ff,270d-fe0f,270f-fe0f,2712-fe0f,2714-fe0f,2716-fe0f,271d-fe0f,2721-fe0f,2728,2733-fe0f,2734-fe0f,2744-fe0f,2747-fe0f,274c,274e,2753,2754,2755,2757,2763-fe0f,2764-fe0f,2764-fe0f-200d-1f525,2764-fe0f-200d-1fa79,2795,2796,2797,27a1-fe0f,27b0,27bf,2934-fe0f,2935-fe0f,2a-fe0f-20e3,2b05-fe0f,2b06-fe0f,2b07-fe0f,2b1b,2b1c,2b50,2b55,30-fe0f-20e3,3030-fe0f,303d-fe0f,31-fe0f-20e3,32-fe0f-20e3,3297-fe0f,3299-fe0f,33-fe0f-20e3,34-fe0f-20e3,35-fe0f-20e3,36-fe0f-20e3,37-fe0f-20e3,38-fe0f-20e3,39-fe0f-20e3,a9-fe0f,ae-fe0f";
+/* ================== הגדרות ================== */
+const IS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
+/* כשהדף מתארח מחוץ לגוגל (למשל GitHub Pages) הוא מדבר עם הגיליון דרך קישור ה-exec/ */
+const API_RE = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/;
+let API_URL = '';
+try { const q = new URLSearchParams(location.search).get('api'); if (q && API_RE.test(q.trim())) localStorage.setItem('wordIsland.api', q.trim()); API_URL = localStorage.getItem('wordIsland.api') || ''; } catch(e){}
+const REMOTE = !IS_GAS && API_RE.test(API_URL);
+const ONLINE = IS_GAS || REMOTE;
+function api(fn, args, ok, fail){
+  ok = ok || (() => {}); fail = fail || (() => {});
+  if (IS_GAS) return google.script.run.withSuccessHandler(ok).withFailureHandler(fail)[fn](...args);
+  if (!REMOTE) return fail('offline');
+  const body = JSON.stringify({fn, args});
+  fetch(API_URL, {method: 'POST', body, headers: {'Content-Type': 'text/plain;charset=utf-8'}, credentials: 'omit', redirect: 'follow', keepalive: body.length < 60000})
+    .then(r => r.json()).then(j => { if (j && j.error) throw new Error(j.error); ok(j); }).catch(fail);
+}
+const LS_KEY = 'wordIsland.state.v1', LS_WORDS = 'wordIsland.words.v1';
+const E3D_CDN = 'https://cdn.jsdelivr.net/npm/@lobehub/fluent-emoji-3d@1.1.0/assets/';
+const MASTER = {modes: 4, days: 2, streak: 5};
+let CFG = {size: 10, amount: 20, daily: 4};
+const DEMO_PIN = '1234';
+const LEVELS = [['🐚','אי הצדפים'],['🐬','מפרץ הדולפינים'],['🥥','יער הקוקוס'],['🌋','הר הגעש'],['⭐','לגונת הכוכבים'],['💎','אי המטמון'],['🦅','צוק הנשרים'],['🐢','חוף הצבים'],['🌈','אי הקשת'],['🐠','שונית האלמוגים'],['🏰','טירת החול'],['🐉','אי הדרקון']];
+const GRASS = ['#6fd65a','#3fd0a0','#9bd64a','#4cc3e8','#b88cff','#ff9e7a','#ffd24a','#62d98f','#5fb8ff','#ff86b6','#f5b04a','#7ad1c4'];
+const BCOL = ['#ff6b6b','#f06595','#cc5de8','#845ef7','#5c7cfa','#339af0','#22b8cf','#20c997','#51cf66','#fcc419','#ff922b'];
+const BOATS = [['🛶',0],['⛵',60],['🚤',150],['🛥️',250],['🚢',400],['🛸',800]];
+const PETS = [['🐶',80],['🐱',80],['🦜',150],['🐢',200],['🐧',250],['🦄',400],['🐉',700]];
+const STICKERS = ['🦖','🦕','🐙','🦑','🦀','🐳','🦩','🦚','🍩','🍔','🌈','⚡','🎸','🚀','🏆','💎','👑','🤖','👽','🧙','🧜','🦸','🐲','🌋','🗿','🏰','🎡','🎢','🧩','🎯','🪁','🧸','🎈','🍭','🍕','🐼','🐨','🦁','🐯','🦊'];
+const INT = [0,1,2,4,7,14,30];
+const ST = [
+  {id:'intro',  ic:'👋', name:'הכרות'},
+  {id:'listen', ic:'👂', name:'שמע ובחר'},
+  {id:'quiz',   ic:'✅', name:'מבחן אמריקאי'},
+  {id:'spell',  ic:'🔤', name:'בנה את המילה'},
+  {id:'cloze',  ic:'📝', name:'השלם משפט'},
+  {id:'speak',  ic:'🎤', name:'תגיד בקול'},
+  {id:'memory', ic:'🃏', name:'משחק זיכרון'},
+  {id:'balloon',ic:'🎈', name:'בלוני מילים'},
+  {id:'mix',    ic:'🏆', name:'אתגר האי'}
+];
+const stObj = id => ST.find(x => x.id === id);
+const PART = 4;                                          // כמה מילים בכל משימה
+const MST = ['intro','listen','quiz','spell','speak'];   // תחנות של משימה קטנה
+const FST = ['cloze','memory','balloon','mix'];          // תחנות של אתגר האי – כל המילים יחד
+const ALLST = ['intro','listen','quiz','spell','cloze','speak','memory','balloon'];
+const HOMO = {eye:['i','aye'],sun:['son'],son:['sun'],two:['to','too'],four:['for'],eight:['ate'],see:['sea','c'],sea:['see','c'],
+  bee:['be','b'],tea:['t','tee'],pear:['pair'],hear:['here'],here:['hear'],night:['knight'],one:['won'],write:['right'],right:['write'],
+  blue:['blew'],red:['read'],read:['red','reed'],flower:['flour'],meat:['meet'],know:['no'],no:['know'],new:['knew'],hop:['hope','hob'],hope:['hop'],
+  cap:['cup','cab'],cape:['cap'],thin:['fin','tin'],this:['these','dis'],can:['ken'],get:['git'],lake:['like'],road:['rode','rowed'],sing:['sink'],show:['so'],slow:['so low']};
+const CHEERS = ['מוכן להפלגה, קפטן? ⛵','כל מילה = מטבע לקופה! 💰','בוא נכבוש עוד אי! 🏝️','אתה תותח! עוד קצת ונגיע לפרס 🎉','מי שמתאמן כל יום – זוכר לתמיד 🧠'];
+
+let WORDS = [], ISLANDS = [], S = null, curIsland = null, CLEAN = null, TODAYS = '', TODAY = 0, SERVER_REWARDS = [];
+const app = document.getElementById('app');
+
+/* ================== עזרים ================== */
+const h = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.random() * a.length | 0];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const key = w => w.en.toLowerCase();
+const nW = n => n === 1 ? 'מילה אחת' : n + ' מילים';
+const nNew = n => n === 1 ? 'מילה חדשה אחת' : n + ' מילים חדשות';
+function todayStr(){ const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function dayNum(s){ const p = String(s||'').split('-').map(Number); if (p.length < 3 || !p[0]) return 0; return Math.round(Date.UTC(p[0], p[1]-1, p[2]) / 864e5); }
+function toast(msg){ const t = document.getElementById('toast'); t.textContent = msg; t.style.opacity = 1; clearTimeout(toast.t); toast.t = setTimeout(() => t.style.opacity = 0, 2600); }
+function cleanup(){ if (CLEAN) { try { CLEAN(); } catch(e){} CLEAN = null; } try { speechSynthesis.cancel(); } catch(e){} document.querySelectorAll('.modal').forEach(m => m.remove()); window.scrollTo(0,0); }
+
+/* ---------- תמונות תלת-ממד ---------- */
+const E3D = new Map();
+(typeof E3D_LIST === 'string' ? E3D_LIST.split(',') : []).forEach(n => { if (n) E3D.set(n.replace(/-fe0f/g, ''), n); });
+function e3dName(em){
+  const cps = [...String(em)].map(c => c.codePointAt(0).toString(16));
+  const k = cps.filter(c => c !== 'fe0f').join('-');
+  return E3D.get(k) || null;
+}
+function e3dSrc(em){
+  const n = e3dName(em); if (!n) return null;
+  if (window.E3D_DATA && window.E3D_DATA[n]) return window.E3D_DATA[n];
+  return E3D_CDN + n + '.webp';
+}
+function emo(em, cls){
+  const src = e3dSrc(em);
+  if (!src) return `<span class="etxt ${cls||''}">${esc(em)}</span>`;
+  return `<img class="e3d ${cls||''}" src="${src}" alt="${esc(em)}" draggable="false" onerror="this.outerHTML='<span class=etxt>'+this.alt+'</span>'">`;
+}
+function pic(w){
+  if (w.pic && /^https?:\/\//.test(w.pic)) return `<img class="pimg" src="${esc(w.pic)}" alt="">`;
+  if (w.pic) return emo(w.pic);
+  const c = GRASS[(w.en.charCodeAt(0) || 0) % GRASS.length];
+  return `<span class="lettercard" style="background:${c}">${esc(w.en[0].toUpperCase())}</span>`;
+}
+function hl(sent, word){
+  const m = sent.match(new RegExp('\\b' + escRe(word) + '\\w*', 'i'));
+  if (!m) return esc(sent);
+  return esc(sent.slice(0, m.index)) + '<b>' + esc(m[0]) + '</b>' + esc(sent.slice(m.index + m[0].length));
+}
+function confetti(n){
+  const set = ['🎉','⭐','🪙','💎','🎈','✨'];
+  for (let i = 0; i < (n || 30); i++) {
+    const c = h(`<div class="confetti">${emo(set[i % set.length])}</div>`);
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.animationDuration = (1.8 + Math.random() * 1.6) + 's';
+    c.style.animationDelay = (Math.random() * .5) + 's';
+    document.body.append(c); setTimeout(() => c.remove(), 4200);
+  }
+}
+
+/* ================== קול ================== */
+let voice = null;
+function loadVoices(){ try { const vs = speechSynthesis.getVoices(); voice = vs.find(v => v.lang === 'en-US' && /google/i.test(v.name)) || vs.find(v => /^en[-_]US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null; } catch(e){} }
+if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function say(text, slow){
+  if (!('speechSynthesis' in window) || !text) return;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; if (voice) u.voice = voice; u.rate = slow ? 0.5 : 0.85; speechSynthesis.speak(u); } catch(e){}
+}
+let AC = null;
+function tone(freqs, dur, type, vol){
+  if (S && S.mute) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    let t = AC.currentTime;
+    freqs.forEach(f => { const o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'sine'; o.frequency.value = f; g.gain.setValueAtTime(vol || .15, t); g.gain.exponentialRampToValueAtTime(.001, t + (dur || .12)); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + (dur || .12)); t += (dur || .12) * .85; });
+  } catch(e){}
+}
+const sfx = {
+  ok: () => tone([660, 880], .12, 'triangle', .18), bad: () => tone([220, 160], .18, 'square', .06),
+  coin: () => tone([988, 1319], .07, 'square', .05), win: () => tone([523, 659, 784, 1047], .14, 'triangle', .18),
+  pop: () => tone([500, 900], .05, 'sine', .12), big: () => tone([523, 659, 784, 1047, 784, 1047, 1319], .13, 'triangle', .2)
+};
+
+/* ================== מצב ושמירה ================== */
+function newState(){ return {v:2, ts:0, coins:0, stars:{}, chests:{}, w:{}, boat:'🛶', pet:'', owned:['🛶'], stickers:[], lastDay:'', streak:0, days:{}, mute:false, cur:null, rewards:[]}; }
+function save(now){
+  S.ts = Date.now();
+  try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch(e){}
+  clearTimeout(save.t);
+  if (now) pushState(); else save.t = setTimeout(pushState, 2500);
+}
+function pushState(){ if (ONLINE && S) api('saveState', [JSON.stringify(S)], r => { if (r && r.rewards) applyServerRewards(r.rewards, true); }); }
+function ws(w){ const k = key(w); return S.w[k] || (S.w[k] = {b:0, d:0, c:0, x:0, lp:0, ls:'', m:[], dy:[], k:0, ms:'', rw:0, wk:false}); }
+function dayStat(){ const d = S.days[TODAYS] || (S.days[TODAYS] = {w:[], c:0, t:0}); const ks = Object.keys(S.days).sort(); while (ks.length > 14) delete S.days[ks.shift()]; return d; }
+function markIntro(w){ const s = ws(w); s.ls = TODAYS; if (!s.b) { s.b = 1; s.d = TODAY + 1; s.fd = TODAYS; } const st = dayStat(); if (!st.w.includes(key(w))) st.w.push(key(w)); }
+function markAnswer(w, ok, mode){
+  const s = ws(w), st = dayStat();
+  s.m = s.m || []; s.dy = s.dy || []; s.k = s.k || 0;
+  if (!st.w.includes(key(w))) st.w.push(key(w));
+  st.t++; s.ls = TODAYS;
+  if (ok) {
+    st.c++; s.c++; s.k++;
+    if (mode && !s.m.includes(mode)) s.m.push(mode);
+    if (!s.dy.includes(TODAYS)) { s.dy.push(TODAYS); if (s.dy.length > 5) s.dy.shift(); }
+    if (!s.b) { s.b = 1; s.d = TODAY + 1; s.fd = TODAYS; }
+    else if (s.d <= TODAY && s.lp !== TODAY) { s.b = Math.min(6, s.b + 1); s.d = TODAY + INT[s.b]; s.lp = TODAY; }
+    if (!s.ms && !s.rw && s.m.length >= MASTER.modes && s.dy.length >= MASTER.days && s.k >= MASTER.streak) {
+      s.ms = TODAYS; setTimeout(() => { toast('🏅 "' + w.en + '" נכנסה לקופה!'); sfx.big(); }, 400);
+    }
+    if (s.rw && s.wk && s.k >= 3) { s.wk = false; setTimeout(() => toast('💪 "' + w.en + '" חוזקה וחזרה לאוצר!'), 400); }
+  } else {
+    s.x++; s.k = 0; s.b = Math.max(1, s.b - 1); s.d = TODAY + 1; s.lp = TODAY;
+    if (s.ms && !s.rw) { s.ms = ''; setTimeout(() => toast('😬 "' + w.en + '" יצאה מהקופה – 5 נכונות ברצף ותחזור'), 400); }
+    if (s.rw) s.wk = true;
+  }
+}
+function addCoins(n){ S.coins += n; document.querySelectorAll('.coins').forEach(e => e.textContent = S.coins); sfx.coin(); }
+function dueWords(){ return WORDS.filter(w => { const s = S.w[key(w)]; return s && s.b > 0 && s.d <= TODAY; }); }
+function partStars(p){ const st = S.stars[p.key] || {}; return p.st.reduce((a, id) => a + (st[id] || 0), 0); }
+function partDone(p){ const st = S.stars[p.key] || {}; return p.st.every(id => (st[id] || 0) >= 1); }
+function islandStars(is){ return is.parts.reduce((a, p) => a + partStars(p), 0); }
+function islandMax(is){ return is.parts.reduce((a, p) => a + p.st.length * 3, 0); }
+function isComplete(is){ return is.parts.every(partDone); }
+const isFresh = w => !((S.w[key(w)] || {}).b > 0);
+function newToday(){ return WORDS.filter(w => (S.w[key(w)] || {}).fd === TODAYS).length; }
+/* מנעול משימה: '' פתוחה · 'prev' קודם מסיימים את הקודמת · 'day' מספיק מילים חדשות להיום */
+function partLock(p){
+  const i = p.is.parts.indexOf(p);
+  if (i > 0 && !partDone(p.is.parts[i - 1])) return 'prev';
+  if (p.final) return '';
+  const fresh = p.words.filter(isFresh).length, nt = newToday();
+  if (fresh && nt >= Math.ceil(CFG.daily / 2) && nt + fresh > CFG.daily) return 'day';
+  return '';
+}
+/* ---------- קופה ופרסים ---------- */
+const jarWords = () => WORDS.filter(w => { const s = S.w[key(w)]; return s && s.ms && !s.rw; }).sort((a, b) => (S.w[key(a)].ms > S.w[key(b)].ms ? 1 : -1));
+const isRusty = s => s.rw && s.d && s.d < TODAY - 3;
+const treasureIssues = () => WORDS.filter(w => { const s = S.w[key(w)]; return s && s.rw && (s.wk || isRusty(s)); });
+function checkRewards(){
+  const ready = jarWords();
+  if (ready.length < CFG.size || treasureIssues().length) return false;
+  const id = (S.rewards.reduce((a, r) => Math.max(a, r.id), 0)) + 1;
+  const words = ready.slice(0, CFG.size);
+  words.forEach(w => { ws(w).rw = id; });
+  S.rewards.push({id, date: TODAYS, words: words.map(key), amount: CFG.amount, paid: false, cel: false});
+  save(true);
+  rewardPopup(id);
+  return true;
+}
+function applyServerRewards(list, quiet){
+  SERVER_REWARDS = list || [];
+  let fresh = null;
+  SERVER_REWARDS.forEach(sr => { const r = S.rewards.find(x => x.id === sr.id); if (r && sr.paid && !r.paid) { r.paid = true; fresh = r; } });
+  if (fresh) { try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch(e){} if (!quiet) setTimeout(() => paidPopup(fresh), 700); }
+}
+
+/* ================== זמן שימוש ================== */
+let lastAct = Date.now(), pendSec = 0;
+['pointerdown','touchstart','keydown'].forEach(ev => addEventListener(ev, () => lastAct = Date.now(), {passive:true}));
+setInterval(() => { if (document.visibilityState === 'visible' && Date.now() - lastAct < 120000) pendSec++; }, 1000);
+setInterval(flushTime, 60000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { flushTime(); pushState(); } });
+function flushTime(){
+  if (!ONLINE || !S || pendSec < 1) return;
+  const sec = pendSec; pendSec = 0; const st = dayStat();
+  api('logTime', [TODAYS, sec, st.w.length, st.c, st.t], null, () => { pendSec += sec; });
+}
+
+/* ================== טעינה ================== */
+function boot(){
+  app.innerHTML = `<div class="loading"><div class="bl">${emo('⛵')}</div><div>מפליגים אל האיים...</div></div>`;
+  if (ONLINE) {
+    api('getData', [], start, () => {
+      let cached = null; try { cached = JSON.parse(localStorage.getItem(LS_WORDS)); } catch(e){}
+      if (cached) { start({words: cached, state: null}); toast('אין חיבור – משחקים במילים השמורות'); }
+      else app.innerHTML = `<div class="loading"><div class="bl">${emo('🌊')}</div><div>אין חיבור לאינטרנט. נסה שוב בעוד רגע.</div></div>`;
+    });
+  } else if (!window.DEMO_WORDS) setupScreen();
+  else start({words: window.DEMO_WORDS || [], state: window.DEMO_STATE ? JSON.stringify(window.DEMO_STATE) : null});
+}
+/* הגדרה חד-פעמית: מדביקים את קישור ה-exec/ של הגיליון */
+function setupScreen(){
+  app.innerHTML = `<div class="panel" style="padding-top:40px"><div class="card"><div class="hero3d sm">${emo('🔗')}</div><div class="rtitle" style="font-size:26px;text-align:center">חיבור לגיליון</div><div class="q">להורה: הדבק כאן פעם אחת את קישור המשחק מ-Apps Script (מסתיים ב-<span class="en">/exec</span>)</div><input class="setin" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%;font:inherit;font-size:15px;padding:12px;border-radius:14px;border:3px solid #cfe3f5"><div class="q msg" style="color:#ff6b57"></div><button class="btn green" style="width:100%">התחבר ✔</button></div></div>`;
+  app.querySelector('button').onclick = () => {
+    const v = app.querySelector('.setin').value.trim().replace(/\/dev$/, '/exec').replace(/\/u\/\d+\//, '/');
+    if (!API_RE.test(v)) { app.querySelector('.msg').textContent = 'הקישור צריך להתחיל ב-https://script.google.com/macros/s/ ולהסתיים ב-/exec'; return; }
+    localStorage.setItem('wordIsland.api', v); location.reload();
+  };
+}
+function start(data){
+  TODAYS = todayStr(); TODAY = dayNum(TODAYS);
+  if (data.cfg) CFG = Object.assign(CFG, data.cfg);
+  const seen = new Set();
+  WORDS = (data.words || []).filter(w => { if (!w || !w.en) return false; const k = w.en.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
+  try { localStorage.setItem(LS_WORDS, JSON.stringify(WORDS)); } catch(e){}
+  let local = null, remote = null;
+  try { local = JSON.parse(localStorage.getItem(LS_KEY)); } catch(e){}
+  try { remote = data.state ? JSON.parse(data.state) : null; } catch(e){}
+  const best = [local, remote].filter(Boolean).sort((a, b) => (b.ts || 0) - (a.ts || 0))[0];
+  S = Object.assign(newState(), best || {});
+  S.rewards = S.rewards || [];
+  // מילים שנלמדו לפני שנוסף שדה "היום הראשון" – משחזרים אותו מהיסטוריית הימים
+  const dks = Object.keys(S.days || {}).sort();
+  Object.keys(S.w).forEach(k => { const s = S.w[k]; if (s.b > 0 && !s.fd) s.fd = dks.find(d => (S.days[d].w || []).includes(k)) || (s.dy && s.dy[0]) || s.ls || ''; });
+  buildIslands();
+  const daily = dailyCheck();
+  showMap();
+  if (data.rewards) applyServerRewards(data.rewards, true);
+  const unpaidCel = S.rewards.find(r => r.paid && !r.cel);
+  if (unpaidCel) setTimeout(() => paidPopup(unpaidCel), 600);
+  else if (!checkRewards() && daily) setTimeout(dailyPopup, 500);
+  else if (!ONLINE && !daily) toast('מצב הדגמה – ההתקדמות נשמרת רק במכשיר הזה');
+}
+function dailyCheck(){
+  if (S.lastDay === TODAYS) return false;
+  const prev = dayNum(S.lastDay);
+  S.streak = (prev && TODAY - prev === 1) ? S.streak + 1 : 1;
+  S.lastDay = TODAYS; S.coins += 20; save();
+  return true;
+}
+function modal(html){ const m = h(`<div class="modal"><div class="mbox">${html}</div></div>`); document.body.append(m); return m; }
+function dailyPopup(){
+  const m = modal(`<div class="mbig">${emo('🎁')}</div><div class="mt">מתנה יומית!</div><div class="pill gold" style="font-size:24px">${emo('🪙')} +20</div><div class="mp">${emo('🔥')} רצף: ${S.streak} ${S.streak === 1 ? 'יום' : 'ימים'} ברציפות</div><button class="btn green">יאללה לשחק!</button>`);
+  m.querySelector('button').onclick = () => { m.remove(); sfx.coin(); };
+  sfx.win();
+}
+function buildIslands(){
+  const groups = new Map();
+  WORDS.forEach(w => {
+    const name = w.island || 'שלב 1';
+    if (!groups.has(name)) groups.set(name, {name, words: []});
+    groups.get(name).words.push(w);
+  });
+  const out = [];
+  groups.forEach(g => {
+    const n = Math.ceil(g.words.length / 10), size = Math.ceil(g.words.length / n);
+    for (let i = 0; i < n; i++) out.push({key: 'g:' + g.name + (i ? '#' + i : ''), name: g.name, part: n > 1 ? i + 1 : 0, words: g.words.slice(i * size, (i + 1) * size)});
+  });
+  out.forEach((is, i) => {
+    const lm = is.name.match(/^שלב\s*(\d+)$/);
+    if (lm) { const L = LEVELS[(+lm[1] - 1) % LEVELS.length]; is.icon = L[0]; is.title = is.name; is.subtitle = L[1]; }
+    else {
+      const m = is.name.match(/^(\p{Extended_Pictographic}[\u200d\ufe0f\p{Extended_Pictographic}]*)\s*/u);
+      is.icon = m ? m[1] : ((is.words.find(w => w.pic && !/^http/.test(w.pic)) || {}).pic || '🏝️');
+      is.title = m ? is.name.slice(m[0].length) : is.name; is.subtitle = 'קבוצה מיוחדת';
+    }
+    if (is.part) is.subtitle += ' · חלק ' + is.part;
+    is.color = GRASS[i % GRASS.length];
+    // חלוקה למשימות קטנות של 3–4 מילים, ובסוף אתגר שמערבב את כל המילים של האי
+    const n = is.words.length, k = Math.ceil(n / PART);
+    if (k <= 1) is.parts = [{key: is.key, label: '', words: is.words, st: ALLST}];
+    else {
+      is.parts = []; const base = Math.floor(n / k), extra = n % k; let o = 0;
+      for (let j = 0; j < k; j++) { const sz = base + (j < extra ? 1 : 0); is.parts.push({key: is.key + '|m' + (j + 1), num: j + 1, label: 'משימה ' + (j + 1), words: is.words.slice(o, o + sz), st: MST}); o += sz; }
+      is.parts.push({key: is.key + '|final', num: '🏆', label: 'אתגר האי', final: true, words: is.words, st: FST});
+    }
+    is.parts.forEach(p => p.is = is);
+  });
+  ISLANDS = out;
+}
+
+/* ================== מסכים ================== */
+function topbar(){
+  const jar = Math.min(jarWords().length, CFG.size);
+  const el = h(`<div class="topbar"><div class="pill gold">${emo('🪙')}<b class="coins">${S.coins}</b></div><div class="pill fire">${emo('🔥')}${S.streak}</div><div class="pill jar">${emo('💰')}${jar}/${CFG.size}</div><div class="spacer"></div><button class="ibtn shop">${emo('🛒')}</button><button class="ibtn alb">${emo('📒')}</button><button class="ibtn mute">${emo(S.mute ? '🔇' : '🔔')}</button></div>`);
+  el.querySelector('.jar').onclick = showJar;
+  el.querySelector('.shop').onclick = showShop;
+  el.querySelector('.alb').onclick = showAlbum;
+  el.querySelector('.mute').onclick = e => { S.mute = !S.mute; e.currentTarget.innerHTML = emo(S.mute ? '🔇' : '🔔'); save(); toast(S.mute ? 'צלילים כבויים' : 'צלילים פועלים'); };
+  return el;
+}
+function boatEl(){ return h(`<div class="boat">${emo(S.boat)}${S.pet ? `<span class="pet">${emo(S.pet)}</span>` : ''}</div>`); }
+function islandSVG(color){
+  return `<svg viewBox="0 0 200 150"><defs><radialGradient id="sd" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#fff1c4"/><stop offset="1" stop-color="#f2c46a"/></radialGradient><radialGradient id="gr${color.slice(1)}" cx="45%" cy="35%" r="65%"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".35" stop-color="${color}"/><stop offset="1" stop-color="${color}" stop-opacity=".85"/></radialGradient></defs>
+  <ellipse cx="100" cy="118" rx="96" ry="26" fill="#0b5ea8" opacity=".35"/>
+  <ellipse cx="100" cy="108" rx="94" ry="30" fill="#fff" opacity=".75"/>
+  <ellipse cx="100" cy="100" rx="86" ry="34" fill="url(#sd)"/>
+  <path d="M30 96 C 36 62, 78 52, 104 58 C 140 50, 172 66, 168 94 C 150 112, 60 114, 30 96 Z" fill="url(#gr${color.slice(1)})"/>
+  <path d="M40 92 C 70 104, 130 106, 160 92" stroke="#000" stroke-opacity=".08" stroke-width="5" fill="none"/>
+  <g transform="translate(150 70)"><path d="M0 0 C 4 -18, 6 -30, 2 -44" stroke="#8f5631" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M2 -44 C -16 -52, -26 -44, -30 -36 C -18 -44, -8 -42, 2 -44 Z M2 -44 C 18 -54, 30 -48, 32 -38 C 22 -46, 12 -46, 2 -44 Z M2 -44 C 0 -60, 10 -66, 18 -64 C 8 -60, 4 -52, 2 -44 Z M2 -44 C -6 -60, -18 -62, -24 -56 C -12 -56, -4 -52, 2 -44 Z" fill="#2fb352"/>
+  <circle cx="0" cy="-42" r="3.5" fill="#7a4a24"/><circle cx="5" cy="-41" r="3.5" fill="#7a4a24"/></g></svg>`;
+}
+
+function showMap(){
+  cleanup(); curIsland = null;
+  app.innerHTML = '';
+  if (!ONLINE) app.append(h('<div class="demo">מצב הדגמה · בטלפון של הילד המילים מגיעות מהגיליון</div>'));
+  app.append(topbar());
+  const jar = jarWords().length, issues = treasureIssues();
+  const left = Math.max(0, CFG.size - jar);
+  const nt = newToday();
+  const msg = nt >= CFG.daily && !issues.length ? `וואו! למדת היום ${nNew(nt)} 🎉 מחר יש עוד!` : issues.length ? `אוי! ${nW(issues.length)} מהאוצר ${issues.length === 1 ? 'צריכה' : 'צריכות'} חיזוק 💪` : left === 0 ? 'הקופה מלאה! 🎉' : (left <= 3 ? `עוד ${nW(left)} ויש פרס! 🤑` : pick(CHEERS));
+  const hero = h(`<div class="hero"><div class="sun"></div><div class="cloud" style="top:24px;width:70px;height:22px"></div><div class="cloud" style="top:70px;width:50px;height:16px;animation-delay:-14s"></div>
+    <div class="mascot"><div class="bird">${emo('🦜')}</div><div class="bubble">${esc(msg)}</div></div>
+    <div class="jarcard ${issues.length ? 'locked' : ''}"><div class="row"><div class="jic">${emo(issues.length ? '🔒' : '💰')}</div><div><h3>${issues.length ? 'הקופה נעולה' : `קופת הפרס: ${CFG.size} מילים = ${CFG.amount} ₪`}</h3><p>${issues.length ? 'לחץ כדי לחזק את המילים ולפתוח' : `${Math.min(jar, CFG.size)} מתוך ${CFG.size} מילים בקופה`}</p></div></div>
+    <div class="slots10">${Array.from({length: CFG.size}, (_, i) => `<i class="${i < jar ? 'on' : ''}" style="animation-delay:${i * .06}s">${i < jar ? '' : ''}</i>`).join('')}</div></div></div>`);
+  hero.querySelector('.jarcard').onclick = showJar;
+  const knownN = WORDS.filter(w => (S.w[key(w)] || {}).b > 0).length;
+  if (knownN >= 2) { const ob = oralBtn([], `מבחן בעל-פה על המילים שלמדתי (${knownN})`, showMap); ob.onclick = () => runOral(oralPool(), showMap); ob.classList.add('oralmap'); hero.append(ob); }
+  app.append(hero);
+  const sea = h('<div class="sea"><svg class="path"></svg></div>');
+  app.append(sea);
+  const due = dueWords();
+  const items = (due.length || issues.length ? [{review: true}] : []).concat(ISLANDS);
+  if (!ISLANDS.some(is => is.key === S.cur) && ISLANDS[0]) S.cur = ISLANDS[0].key;
+  const trophy = e3dSrc('🏆');
+  items.forEach((it, i) => {
+    const side = i % 2 ? 'b' : 'a';
+    let el;
+    if (it.review) {
+      const n = new Set(due.concat(issues)).size;
+      el = h(`<div class="isl ${side}"><div class="islart">${islandSVG('#ffcf3a')}<div class="land">${emo('🔁')}</div></div><div class="sign">אי החזרות<small>${nW(n)} ${n === 1 ? 'מחכה' : 'מחכות'} לך</small></div><span class="badge">${n}</span></div>`);
+      el.onclick = runReview;
+    } else {
+      const is = it, done = isComplete(is), stars = islandStars(is);
+      const msN = is.words.filter(w => { const s = S.w[key(w)]; return s && (s.ms || s.rw); }).length;
+      const isNew = stars === 0;
+      const chest = done && !S.chests[is.key];
+      el = h(`<div class="isl ${side} ${done ? 'done' : ''}" style="${trophy ? `--trophy:url(${trophy})` : ''}"><div class="islart">${islandSVG(is.color)}<div class="land">${emo(is.icon)}</div></div><div class="sign">${esc(is.title)}<small>${esc(is.subtitle)}</small></div><div class="istat">⭐ ${stars}/${islandMax(is)} <span class="dots">${is.words.map((w, j) => `<i class="${j < msN ? 'on' : ''}"></i>`).join('')}</span></div>${isNew ? '<span class="badge">חדש!</span>' : ''}${chest ? `<span class="badge gold">${emo('🎁')}</span>` : ''}</div>`);
+      if (S.cur === is.key) el.querySelector('.islart').append(boatEl());
+      el.onclick = () => showIsland(is);
+    }
+    sea.append(el);
+  });
+  if (!ISLANDS.length) sea.append(h('<div class="empty">עוד אין מילים 🙂<br>הוסיפו מילים בגיליון</div>'));
+  requestAnimationFrame(() => setTimeout(() => drawPath(sea), 60));
+}
+function drawPath(sea){
+  const svg = sea.querySelector('.path'), r0 = sea.getBoundingClientRect();
+  const pts = [...sea.querySelectorAll('.islart')].map(b => { const r = b.getBoundingClientRect(); return [r.left + r.width / 2 - r0.left, r.top + r.height * .62 - r0.top]; });
+  const H = sea.scrollHeight;
+  svg.setAttribute('viewBox', `0 0 ${r0.width} ${H}`); svg.style.height = H + 'px';
+  let d = '';
+  pts.forEach((p, i) => { if (!i) { d = `M${p[0]},${p[1]}`; return; } const q = pts[i - 1], my = (q[1] + p[1]) / 2; d += ` C${q[0]},${my} ${p[0]},${my} ${p[0]},${p[1]}`; });
+  svg.innerHTML = `<path d="${d}" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="8" stroke-dasharray="1 18" stroke-linecap="round"/>`;
+}
+
+function stationsEl(part){
+  const sg = h('<div class="stations"></div>');
+  const stars = S.stars[part.key] || {}, introDone = !part.st.includes('intro') || (stars.intro || 0) > 0;
+  let marked = false;
+  part.st.forEach((id, i) => {
+    const s = stObj(id), n = stars[id] || 0, locked = id !== 'intro' && !introDone, next = !locked && !marked && n === 0;
+    if (next) marked = true;
+    const el = h(`<button class="st ${locked ? 'locked' : ''} ${next ? 'next' : ''}" style="animation-delay:${i * .05}s"><div class="ic">${emo(s.ic)}</div><div class="nm">${s.name}</div><div class="ss">${'⭐'.repeat(n)}${'<span class="dim">⭐</span>'.repeat(3 - n)}</div>${locked ? '<div class="lock">🔒</div>' : ''}</button>`);
+    el.onclick = () => { if (locked) { toast('קודם מכירים את המילים 👋'); sfx.bad(); return; } runStation(part, id); };
+    sg.append(el);
+  });
+  return sg;
+}
+function wordsEl(words){
+  const grid = h('<div class="wgrid"></div>');
+  words.forEach((w, i) => {
+    const s = S.w[key(w)] || {};
+    const c = h(`<button class="wtile ${s.ms || s.rw ? 'ms' : ''}" style="animation-delay:${i * .04}s"><div class="pic">${pic(w)}</div><div class="w en">${esc(w.en)}</div></button>`);
+    c.onclick = () => { say(w.en); c.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}], {duration: 350, easing: 'cubic-bezier(.34,1.56,.64,1)'}); };
+    grid.append(c);
+  });
+  return grid;
+}
+function showIsland(is, openKey){
+  cleanup(); curIsland = is; S.cur = is.key; save();
+  app.innerHTML = ''; app.append(topbar());
+  const multi = is.parts.length > 1, nm = is.parts.length - 1;
+  const p = h(`<div class="panel"><div class="phead"><button class="ibtn back">→</button><div class="big">${emo(is.icon)}</div><div><h2>${esc(is.title)}</h2><small>${esc(is.subtitle)} · ${nW(is.words.length)}${multi ? ` · ${nm} משימות קטנות` : ''}</small></div></div><div class="sub">${multi ? 'לומדים כמה מילים בכל פעם, ובסוף – אתגר האי! 🏆' : 'לחץ על מילה כדי לשמוע אותה 🔊'}</div><div class="parts"></div><div class="chestwrap"></div></div>`);
+  p.querySelector('.back').onclick = showMap;
+  const box = p.querySelector('.parts');
+  if (!multi) { box.append(wordsEl(is.words)); box.append(stationsEl(is.parts[0])); if (partDone(is.parts[0])) box.append(oralBtn(is.words, `מבחן בעל-פה על ${nW(is.words.length)}`, () => showIsland(is))); }
+  else {
+    const cur = is.parts.find(x => !partDone(x));
+    const openK = openKey || (cur ? cur.key : '');
+    is.parts.forEach((part, i) => {
+      const done = partDone(part), lock = done ? '' : partLock(part);
+      const st = done ? '✔' : lock === 'prev' ? '🔒' : lock === 'day' ? '🌙' : `⭐ ${partStars(part)}/${part.st.length * 3}`;
+      const prev = part.final ? 'כל המילים של האי יחד' : part.words.map(w => w.en).join(' · ');
+      const sec = h(`<div class="mis ${done ? 'done' : ''} ${lock ? 'locked' : ''} ${part.final ? 'final' : ''} ${part.key === openK ? 'open' : ''}" style="animation-delay:${i * .06}s"><button class="mhead"><span class="mnum">${done ? '✔' : part.num}</span><span class="mtx">${esc(part.label)}<small class="en">${esc(prev)}</small></span><span class="mst">${st}</span></button><div class="mbody"></div></div>`);
+      const body = sec.querySelector('.mbody');
+      if (lock === 'prev') body.append(h(`<div class="note">🔒 קודם מסיימים את ${esc(is.parts[i - 1].label)}</div>`));
+      else if (lock === 'day') body.append(h(`<div class="note">🌙 למדת היום ${nNew(newToday())} – מספיק להיום!<br>המשימה הזו תיפתח מחר.<br>בינתיים אפשר לשחק שוב במשימות שסיימת 💪</div>`));
+      else {
+        if (!part.final) body.append(wordsEl(part.words));
+        body.append(stationsEl(part));
+        if (part.final ? is.parts.filter(x => !x.final).every(partDone) : done) body.append(oralBtn(part.words, `מבחן בעל-פה על ${part.final ? 'כל ' : ''}${nW(part.words.length)}`, () => showIsland(is, part.key)));
+      }
+      sec.querySelector('.mhead').onclick = () => { const o = sec.classList.contains('open'); box.querySelectorAll('.mis.open').forEach(x => x.classList.remove('open')); if (!o) { sec.classList.add('open'); sfx.pop(); } };
+      box.append(sec);
+    });
+  }
+  const cw = p.querySelector('.chestwrap');
+  if (isComplete(is) && !S.chests[is.key]) {
+    const b = h(`<button class="btn" style="margin-top:22px;width:100%;font-size:23px;animation:pulse 1.2s infinite">${emo('🎁')} פתח את תיבת האוצר!</button>`);
+    b.onclick = () => openChest(is); cw.append(b);
+  } else if (isComplete(is)) cw.append(h('<div class="note">🏆 כבשת את האי! שחק שוב כדי להשיג 3 כוכבים בכל תחנה</div>'));
+  else cw.append(h(`<div class="note">${emo('🎁')} ${multi ? 'סיים את כל המשימות ואת אתגר האי' : 'סיים את כל התחנות'} כדי לפתוח את תיבת האוצר</div>`));
+  app.append(p);
+}
+
+function openChest(is){
+  const m = modal(`<div class="mbig">${emo('🎁')}</div><div class="mt">לחץ על התיבה!</div>`);
+  const cb = m.querySelector('.mbig');
+  cb.onclick = () => {
+    if (cb.dataset.o) return; cb.dataset.o = 1; cb.classList.add('wiggle');
+    setTimeout(() => {
+      const left = STICKERS.filter(s => !S.stickers.includes(s));
+      let txt;
+      if (left.length) { const s = pick(left); S.stickers.push(s); S.coins += 50; cb.innerHTML = emo(s); txt = 'מדבקה חדשה לאלבום! 🪙 +50'; }
+      else { S.coins += 150; cb.innerHTML = emo('💰'); txt = 'אספת את כל המדבקות! 🪙 +150'; }
+      cb.classList.remove('wiggle'); cb.style.animation = 'popin .6s';
+      S.chests[is.key] = true; save(); sfx.win(); confetti();
+      m.querySelector('.mt').textContent = txt;
+      const ok = h('<button class="btn green">יש!!! 🎉</button>'); ok.onclick = () => showIsland(is); m.querySelector('.mbox').append(ok);
+    }, 1000);
+  };
+}
+
+/* ---------- קופת הפרס ---------- */
+function showJar(){
+  cleanup(); app.innerHTML = ''; app.append(topbar());
+  const jar = jarWords(), issues = treasureIssues(), n = Math.min(jar.length, CFG.size);
+  const p = h(`<div class="panel"><div class="phead"><button class="ibtn back">→</button><div class="big">${emo('💰')}</div><div><h2>קופת הפרס</h2><small>כל ${CFG.size} מילים שלמדת = ${CFG.amount} ₪ מאבא</small></div></div>
+  <div class="jarcard ${issues.length ? 'locked' : ''}" style="cursor:default"><div class="row"><div class="jic">${emo(issues.length ? '🔒' : '🫙')}</div><div><h3>${n} / ${CFG.size} מילים בקופה</h3><p>${issues.length ? 'הקופה נעולה עד שתחזק את מילות האוצר' : (CFG.size - n ? `עוד ${nW(CFG.size - n)} לפרס הבא!` : 'מלאה!')}</p></div></div><div class="slots10">${Array.from({length: CFG.size}, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div></div>
+  <div class="rule" style="margin-top:16px">${emo('🏅')} <b>מתי מילה נכנסת לקופה?</b><br>כשהצלחת בה ב-<b>${MASTER.modes} משחקים שונים</b>, ב-<b>${MASTER.days} ימים שונים</b>, ו-<b>${MASTER.streak} פעמים ברצף בלי טעות</b>.<br>${emo('⚠️')} טעות במילה שבקופה – היא יוצאת עד שתתקן.<br>${emo('🔁')} מילים שכבר קיבלת עליהן פרס חייבות לחזור באי החזרות. אם תשכח אותן – הקופה ננעלת!</div>
+  <div class="fix"></div><h3>${emo('🪙')} מילים בקופה</h3><div class="inj"></div><h3>${emo('🎯')} כמעט שם</h3><div class="almost"></div><h3>${emo('🏆')} הפרסים שלי</h3><div class="rws"></div></div>`);
+  p.querySelector('.back').onclick = showMap;
+  if (issues.length) {
+    const f = h(`<div class="warn">${emo('💪')} צריך לחזק: <span class="en">${issues.map(w => esc(w.en)).join(', ')}</span><br><button class="btn" style="margin-top:10px">${emo('💪')} לחזק עכשיו</button></div>`);
+    f.querySelector('button').onclick = () => runFix(issues);
+    p.querySelector('.fix').append(f);
+  }
+  const inj = p.querySelector('.inj');
+  inj.append(jar.length ? h(`<div class="wgrid">${jar.map(w => `<div class="wtile ms"><div class="pic">${pic(w)}</div><div class="w en">${esc(w.en)}</div></div>`).join('')}</div>`) : h('<div class="note">עוד אין – תמשיך לשחק! 🚀</div>'));
+  const almost = WORDS.filter(w => { const s = S.w[key(w)]; return s && s.b && !s.ms && !s.rw; })
+    .map(w => { const s = S.w[key(w)]; return {w, s, sc: Math.min((s.m||[]).length, 4) / 4 + Math.min((s.dy||[]).length, 2) / 2 + Math.min(s.k||0, 5) / 5}; })
+    .sort((a, b) => b.sc - a.sc).slice(0, 6);
+  const al = p.querySelector('.almost');
+  if (!almost.length) al.append(h('<div class="note">התחל באי הראשון 🏝️</div>'));
+  almost.forEach(({w, s}) => {
+    const m = Math.min((s.m||[]).length, MASTER.modes), d = Math.min((s.dy||[]).length, MASTER.days), k = Math.min(s.k||0, MASTER.streak);
+    al.append(h(`<div class="prog"><div class="pic">${pic(w)}</div><div class="nm en">${esc(w.en)}</div><div class="ticks"><span class="${m >= MASTER.modes ? 'ok' : ''}">🎮 ${m}/${MASTER.modes}</span><span class="${d >= MASTER.days ? 'ok' : ''}">📅 ${d}/${MASTER.days}</span><span class="${k >= MASTER.streak ? 'ok' : ''}">🔥 ${k}/${MASTER.streak}</span></div></div>`));
+  });
+  const rws = p.querySelector('.rws');
+  if (!S.rewards.length) rws.append(h('<div class="note">הפרס הראשון מחכה לך! 💪</div>'));
+  S.rewards.slice().reverse().forEach(r => {
+    const el = h(`<div class="rwd"><div class="top"><div class="t">פרס מס׳ ${r.id} · ${r.amount} ₪</div>${r.paid ? `<span class="tag paid">✅ קיבלתי!</span>` : `<span class="tag wait">⏳ מחכה לאבא</span>`}</div><div class="chips">${r.words.map(k => { const s = S.w[k] || {}; return `<span class="chip ${s.wk || isRusty(s) ? 'bad' : ''}">${esc(k)}</span>`; }).join('')}</div>${r.paid ? '' : '<button class="btn white par" style="margin-top:12px;width:100%;font-size:18px">👨 אישור הורה – שילמתי</button>'}</div>`);
+    const b = el.querySelector('.par'); if (b) b.onclick = () => parentConfirm(r);
+    rws.append(el);
+  });
+  app.append(p);
+}
+function rewardPopup(id){
+  const r = S.rewards.find(x => x.id === id);
+  sfx.big(); confetti(50);
+  const m = modal(`<div class="mbig">${emo('🤑')}</div><div class="mt">למדת ${r.words.length} מילים!!!</div><div class="money">${r.amount} ₪</div><div class="mp">שלחנו לאבא הודעה. כשהוא ייתן לך את הכסף, הוא יאשר כאן.</div><div class="chips en" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center">${r.words.map(k => `<span class="chip">${esc(k)}</span>`).join('')}</div><div class="mp">${emo('⚠️')} אל תשכח לחזור עליהן באי החזרות!</div><button class="btn green">יש!!! 🎉</button>`);
+  m.querySelector('button').onclick = () => { m.remove(); showJar(); };
+}
+function paidPopup(r){
+  r.cel = true; save();
+  sfx.big(); confetti(60);
+  const m = modal(`<div class="mbig">${emo('💵')}</div><div class="mt">אבא נתן לך ${r.amount} ₪!</div><div class="mp">פרס מס׳ ${r.id} – כל הכבוד, אלוף! 🏆</div><button class="btn green">תודה אבא! ❤️</button>`);
+  m.querySelector('button').onclick = () => m.remove();
+}
+function parentConfirm(r){
+  let pin = '';
+  const m = modal(`<div class="mt">👨 אישור הורה</div><div class="mp">הקלד את קוד ההורה כדי לאשר שנתת ${r.amount} ₪</div><div class="pinv">____</div><div class="keypad">${[1,2,3,4,5,6,7,8,9,'✖',0,'⌫'].map(k => `<button data-k="${k}">${k}</button>`).join('')}</div><div class="mp err"></div>`);
+  const pv = m.querySelector('.pinv'), err = m.querySelector('.err');
+  const draw = () => pv.textContent = '•'.repeat(pin.length) + '_'.repeat(4 - pin.length);
+  m.querySelectorAll('.keypad button').forEach(b => b.onclick = () => {
+    const k = b.dataset.k;
+    if (k === '✖') return m.remove();
+    if (k === '⌫') { pin = pin.slice(0, -1); return draw(); }
+    if (pin.length >= 4) return;
+    pin += k; draw();
+    if (pin.length === 4) {
+      err.textContent = 'בודק...';
+      const done = ok => {
+        if (!ok) { err.textContent = 'קוד שגוי 🙈'; sfx.bad(); pin = ''; draw(); return; }
+        r.paid = true; save(true); m.remove(); showJar(); paidPopup(r);
+      };
+      if (ONLINE) api('confirmPaid', [r.id, pin], res => done(res && res.ok), () => { err.textContent = 'אין חיבור, נסה שוב'; pin = ''; draw(); });
+      else done(pin === DEMO_PIN);
+    }
+  });
+}
+
+function showShop(){
+  cleanup(); app.innerHTML = ''; app.append(topbar());
+  const p = h(`<div class="panel"><div class="phead"><button class="ibtn back">→</button><div class="big">${emo('🛒')}</div><div><h2>החנות</h2><small>קנה סירות וחברים למסע במטבעות</small></div></div><h3>סירות</h3><div class="shop boats"></div><h3>חברים למסע</h3><div class="shop pets"></div></div>`);
+  p.querySelector('.back').onclick = () => curIsland ? showIsland(curIsland) : showMap();
+  const item = (e, price, kind) => {
+    const owned = S.owned.includes(e), eq = kind === 'boat' ? S.boat === e : S.pet === e;
+    const b = h(`<button class="sitem ${eq ? 'eq' : ''}"><div class="se">${emo(e)}</div><div class="sp">${eq ? '✔ איתי' : owned ? 'בחר' : '🪙 ' + price}</div></button>`);
+    b.onclick = () => {
+      if (!owned) { if (S.coins < price) { toast('חסרים עוד ' + (price - S.coins) + ' מטבעות 🪙'); sfx.bad(); return; } S.coins -= price; S.owned.push(e); sfx.win(); confetti(); }
+      if (kind === 'boat') S.boat = e; else S.pet = (eq ? '' : e);
+      save(); const y = window.scrollY; showShop(); window.scrollTo(0, y);
+    };
+    return b;
+  };
+  BOATS.forEach(([e, pr]) => p.querySelector('.boats').append(item(e, pr, 'boat')));
+  PETS.forEach(([e, pr]) => p.querySelector('.pets').append(item(e, pr, 'pet')));
+  app.append(p);
+}
+function showAlbum(){
+  cleanup(); app.innerHTML = ''; app.append(topbar());
+  const p = h(`<div class="panel"><div class="phead"><button class="ibtn back">→</button><div class="big">${emo('📒')}</div><div><h2>אלבום המדבקות</h2><small>${S.stickers.length} מתוך ${STICKERS.length} · כל תיבת אוצר = מדבקה</small></div></div><div class="album"></div></div>`);
+  p.querySelector('.back').onclick = () => curIsland ? showIsland(curIsland) : showMap();
+  STICKERS.forEach(s => p.querySelector('.album').append(h(`<div class="${S.stickers.includes(s) ? '' : 'no'}">${S.stickers.includes(s) ? emo(s) : '❔'}</div>`)));
+  app.append(p);
+}
+
+/* ================== מנוע משחק ================== */
+function gameShell(title){
+  app.innerHTML = '';
+  const el = h(`<div class="game"><div class="ghead"><button class="ibtn x">✖</button><div class="bar"><i></i></div><div class="pill gold">${emo('🪙')}<b class="coins">${S.coins}</b></div></div><div class="gtitle">${title}</div><div class="gbody"></div></div>`);
+  el.querySelector('.x').onclick = () => { cleanup(); curIsland ? showIsland(curIsland) : showMap(); };
+  app.append(el);
+  return {el, body: el.querySelector('.gbody'), prog: p => el.querySelector('.bar i').style.width = Math.min(100, p * 100) + '%'};
+}
+function distractors(word, n, filter){
+  const pool = shuffle(curIsland ? curIsland.words : []).concat(shuffle(WORDS));
+  const out = [], seen = new Set([key(word)]), seenHe = new Set([word.he]), seenPic = new Set([word.pic]);
+  for (const w of pool) {
+    if (out.length >= n) break;
+    if (seen.has(key(w)) || (filter && !filter(w))) continue;
+    if ((w.he && seenHe.has(w.he)) || (w.pic && seenPic.has(w.pic))) continue;
+    seen.add(key(w)); seenHe.add(w.he); seenPic.add(w.pic); out.push(w);
+  }
+  return out;
+}
+function padWords(list, min){
+  if (list.length >= min) return list.slice();
+  const extra = shuffle(WORDS.filter(w => !list.includes(w) && (S.w[key(w)] || {}).b > 0));
+  const rest = shuffle(WORDS.filter(w => !list.includes(w) && !extra.includes(w)));
+  return list.concat(extra, rest).slice(0, min);
+}
+const starsFromPct = p => p >= .9 ? 3 : p >= .7 ? 2 : 1;
+function renderOpts(body, word, opts, label, done, after){
+  const g = h('<div class="opts"></div>'); let locked = false;
+  opts.forEach(o => {
+    const [html, cls] = label(o);
+    const b = h(`<button class="opt ${cls || ''}">${html}</button>`);
+    b.onclick = () => {
+      if (locked) return; locked = true;
+      const ok = o === word;
+      b.classList.add(ok ? 'ok' : 'bad');
+      if (!ok) g.children[opts.indexOf(word)].classList.add('ok');
+      ok ? sfx.ok() : sfx.bad();
+      if (after) after(ok);
+      setTimeout(() => done(ok), ok ? 900 : 1900);
+    };
+    g.append(b);
+  });
+  body.append(g);
+}
+const sayBtns = (cls) => `<div class="sayrow"><button class="say ${cls || ''} a">${emo('🔊')}</button><button class="say sm yel slow">${emo('🐢')}</button></div>`;
+const MODES = {};
+MODES.listen = (w, body, done) => {
+  const opts = shuffle([w].concat(distractors(w, 3)));
+  body.innerHTML = `<div class="q">הקשב ובחר את התמונה הנכונה</div>${sayBtns()}`;
+  body.querySelector('.a').onclick = () => say(w.en);
+  body.querySelector('.slow').onclick = () => say(w.en, true);
+  renderOpts(body, w, opts, o => o.pic ? [`${pic(o)}${o.he ? `<div class="cap">${esc(o.he)}</div>` : ''}`, 'pic'] : [esc(o.he), ''], done, ok => { if (!ok) setTimeout(() => say(w.en), 300); });
+  setTimeout(() => say(w.en), 350);
+};
+MODES.quiz = (w, body, done) => {
+  if (!w.he) return MODES.listen(w, body, done);
+  const opts = shuffle([w].concat(distractors(w, 3, x => !!x.he)));
+  if (Math.random() < .5) {
+    body.innerHTML = `<div class="q">מה הפירוש בעברית?</div><div class="card"><div class="word en">${esc(w.en)}</div><div class="sayrow"><button class="say sm a">${emo('🔊')}</button></div></div>`;
+    body.querySelector('.a').onclick = () => say(w.en);
+    renderOpts(body, w, opts, o => [esc(o.he), ''], done);
+    setTimeout(() => say(w.en), 350);
+  } else {
+    body.innerHTML = `<div class="q">איך אומרים באנגלית?</div><div class="card"><div class="ribbon">${esc(w.he)}</div></div>`;
+    renderOpts(body, w, opts, o => [`<span class="en">${esc(o.en)}</span>`, ''], done, () => say(w.en));
+  }
+};
+MODES.spell = (w, body, done) => {
+  const letters = [...w.en], need = letters.map((c, i) => /[a-z]/i.test(c) ? i : -1).filter(i => i >= 0);
+  body.innerHTML = `<div class="q">סדר את האותיות למילה הנכונה</div><div class="card"><div class="hero3d sm">${pic(w)}</div><div class="ribbon">${esc(w.he)}</div></div><div class="sayrow"><button class="say sm a">${emo('🔊')}</button><button class="say sm yel hint">${emo('💡')}</button></div><div class="slots"></div><div class="tiles"></div>`;
+  const slots = body.querySelector('.slots'), tiles = body.querySelector('.tiles');
+  letters.forEach(c => slots.append(h(`<div class="slot ${/[a-z]/i.test(c) ? '' : 'sp'}">${/[a-z]/i.test(c) ? '' : esc(c)}</div>`)));
+  let pos = 0, mistakes = 0;
+  const tileEls = shuffle(need.map(i => letters[i].toLowerCase())).map(ch => {
+    const t = h(`<button class="tile">${esc(ch)}</button>`); t.dataset.ch = ch;
+    t.onclick = () => {
+      if (pos >= need.length || t.classList.contains('used')) return;
+      const want = letters[need[pos]].toLowerCase();
+      if (ch === want) {
+        t.classList.add('used');
+        const s = slots.children[need[pos]]; s.textContent = want; s.classList.add('f');
+        pos++; sfx.pop();
+        if (pos === need.length) { sfx.ok(); say(w.en); setTimeout(() => done(mistakes <= 1), 1100); }
+      } else { mistakes++; sfx.bad(); t.classList.add('bad'); setTimeout(() => t.classList.remove('bad'), 420); }
+    };
+    tiles.append(t); return t;
+  });
+  body.querySelector('.a').onclick = () => say(w.en);
+  body.querySelector('.hint').onclick = () => {
+    if (pos >= need.length) return;
+    const want = letters[need[pos]].toLowerCase();
+    const t = tileEls.find(x => !x.classList.contains('used') && x.dataset.ch === want);
+    if (t) { mistakes++; t.click(); }
+  };
+  setTimeout(() => say(w.en), 350);
+};
+MODES.cloze = (w, body, done) => {
+  const m = w.sent && w.sent.match(new RegExp('\\b' + escRe(w.en) + '\\w*', 'i'));
+  if (!m) return MODES.quiz(w, body, done);
+  const before = w.sent.slice(0, m.index), after = w.sent.slice(m.index + m[0].length);
+  body.innerHTML = `<div class="q">איזו מילה חסרה במשפט?</div><div class="sent">${esc(before)}<span class="blank">&nbsp;?&nbsp;</span>${esc(after)}</div>`;
+  const opts = shuffle([w].concat(distractors(w, 2)));
+  renderOpts(body, w, opts, o => [`<span class="en">${esc(o.en)}</span>`, ''], ok => setTimeout(() => done(ok), 800), () => { body.querySelector('.blank').textContent = m[0]; say(w.sent); });
+};
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let srBroken = false;
+const norm = s => String(s).toLowerCase().replace(/[^a-z' ]/g, ' ').replace(/\s+/g, ' ').trim();
+function sim(a, b){ const m = a.length, n = b.length; if (!m || !n) return 0; let prev = Array.from({length: n + 1}, (_, j) => j); for (let i = 1; i <= m; i++) { const cur = [i]; for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = cur; } return 1 - prev[n] / Math.max(m, n); }
+function heard(alts, target){
+  const t = norm(target), n = t.split(' ').length, ok = [t].concat(HOMO[t] || []);
+  return alts.some(a => { const toks = norm(a).split(' '); for (let i = 0; i + n <= toks.length; i++) { const c = toks.slice(i, i + n).join(' '); if (ok.includes(c) || (t.length > 3 && sim(c, t) >= .75)) return true; } return false; });
+}
+MODES.speak = (w, body, done) => {
+  body.innerHTML = `<div class="q">שמע, ואז אמור את המילה בקול</div><div class="card"><div class="hero3d sm">${pic(w)}</div><div class="word en">${esc(w.en)}</div><div class="ribbon">${esc(w.he)}</div>${sayBtns('sm')}</div><button class="btn green mic">🎤 לחץ ודבר</button><div class="q msg"></div><button class="btn white skip" style="display:none">דלג ⏭️</button>`;
+  const mic = body.querySelector('.mic'), msg = body.querySelector('.msg'), skip = body.querySelector('.skip');
+  body.querySelector('.a').onclick = () => say(w.en);
+  body.querySelector('.slow').onclick = () => say(w.en, true);
+  skip.onclick = () => done(false);
+  setTimeout(() => say(w.en), 350);
+  let tries = 0, finished = false;
+  const fallback = () => { mic.disabled = false; mic.textContent = '✔ אמרתי בקול!'; msg.textContent = 'הקשב 🔊 · אמור את המילה בקול · ואז לחץ'; mic.onclick = () => { if (finished) return; finished = true; sfx.ok(); done(true); }; };
+  if (!SR || srBroken) return fallback();
+  mic.onclick = () => {
+    if (finished) return;
+    try { speechSynthesis.cancel(); } catch(e){}
+    let rec; try { rec = new SR(); } catch(e) { srBroken = true; return fallback(); }
+    rec.lang = 'en-US'; rec.maxAlternatives = 5; rec.interimResults = false; rec.continuous = false;
+    mic.disabled = true; mic.textContent = '👂 מקשיב...';
+    rec.onresult = e => {
+      const alts = [...e.results[0]].map(a => a.transcript);
+      if (heard(alts, w.en)) { finished = true; msg.textContent = 'מצוין! 🎉'; mic.textContent = '✔'; sfx.ok(); setTimeout(() => done(tries === 0), 900); }
+      else { tries++; sfx.bad(); msg.innerHTML = `שמעתי: <span class="en">"${esc(alts[0] || '')}"</span> – נסה שוב!`; if (tries >= 2) skip.style.display = ''; }
+    };
+    rec.onerror = e => { if (['not-allowed','service-not-allowed','audio-capture','network'].includes(e.error)) { srBroken = true; fallback(); } else if (e.error === 'no-speech') msg.textContent = 'לא שמעתי כלום – נסה שוב 🙂'; };
+    rec.onend = () => { if (!finished && !srBroken) { mic.disabled = false; mic.textContent = '🎤 לחץ ודבר'; } };
+    try { rec.start(); } catch(e) { srBroken = true; fallback(); }
+  };
+};
+
+function runDrill(title, words, modes, onFinish){
+  cleanup();
+  const g = gameShell(title);
+  const queue = words.map(w => ({w, r: false}));
+  const total0 = queue.length; let retries = 0, answered = 0, first = 0, firstOk = 0, earned = 0;
+  const retried = new Set();
+  const next = () => {
+    g.prog(answered / (total0 + retries));
+    if (!queue.length) return onFinish({pct: first ? firstOk / first : 1, earned});
+    const item = queue.shift(), w = item.w, mode = pick(modes);
+    g.body.innerHTML = '';
+    MODES[mode](w, g.body, ok => {
+      answered++;
+      markAnswer(w, ok, mode);
+      if (!item.r) { first++; if (ok) firstOk++; }
+      if (ok) { earned += 2; addCoins(2); }
+      else if (!retried.has(key(w))) { retried.add(key(w)); retries++; queue.push({w, r: true}); }
+      save(); next();
+    });
+  };
+  next();
+}
+function runStation(part, id){
+  cleanup(); curIsland = part.is;
+  const title = stObj(id).name;
+  if (id === 'intro') return runIntro(part);
+  if (id === 'memory') return runMemory(part);
+  if (id === 'balloon') return runBalloon(part);
+  const small = part.words.length <= PART + 1;
+  let list, modes = [id];
+  if (id === 'mix') { list = shuffle(part.words); modes = ['listen','quiz','spell','cloze']; }
+  else if (small) { const w = padWords(part.words, 2); list = id === 'speak' ? shuffle(w) : shuffle(w).concat(shuffle(w)); }   // משימה קטנה: כל מילה פעמיים
+  else list = shuffle(padWords(part.words, 4));
+  runDrill(part.label ? `${title} · ${part.label}` : title, list, modes, r => finishStation(part, id, starsFromPct(r.pct), r.earned));
+}
+function finishStation(part, id, stars, earned){
+  const bonus = stars * 5; if (bonus) S.coins += bonus;
+  const was = partDone(part);
+  const st = S.stars[part.key] || (S.stars[part.key] = {});
+  st[id] = Math.max(st[id] || 0, stars);
+  save();
+  showResult(stars, earned + bonus, part, id, !was && partDone(part) && part.label);
+}
+function runReview(){
+  curIsland = null;
+  const words = shuffle(Array.from(new Set(treasureIssues().concat(dueWords())))).slice(0, 12);
+  runDrill('אי החזרות', words, ['listen','quiz','spell','cloze','quiz'], r => {
+    const stars = starsFromPct(r.pct), bonus = 10 + stars * 5;
+    S.coins += bonus; save();
+    showResult(stars, r.earned + bonus, null, null);
+  });
+}
+function runFix(words){
+  curIsland = null;
+  const list = shuffle(words.concat(words, words)).slice(0, Math.max(6, words.length * 3));
+  runDrill('💪 חיזוק מילים', list, ['listen','quiz','spell','cloze'], r => { save(); showResult(starsFromPct(r.pct), r.earned, null, null); });
+}
+function showResult(stars, earned, part, id, partWin){
+  cleanup(); app.innerHTML = '';
+  const msgs = ['לא נורא, נסה שוב! 💪', 'יפה מאוד! 👍', 'כל הכבוד! 🌟', 'מושלם!!! 🏆'];
+  const el = h(`<div class="game"><div class="result"><div class="mascot" style="justify-content:center"><div class="bird">${emo(stars >= 2 ? '🦜' : '🐢')}</div></div><div class="rtitle">${msgs[stars]}</div><div class="rstars">${[0,1,2].map(i => `<span style="animation-delay:${.2 + i * .25}s" class="${i < stars ? '' : 'dim'}">${emo('⭐')}</span>`).join('')}</div><div class="pill gold" style="font-size:26px;padding:8px 18px">${emo('🪙')} +${earned}</div><div class="pill jar" style="font-size:20px;padding:8px 16px">${emo('💰')} ${Math.min(jarWords().length, CFG.size)}/${CFG.size} בקופה</div>${partWin ? `<div class="pill win">🎉 ${esc(partWin)} הושלמה!</div>` : ''}<div class="rbtns"></div></div></div>`);
+  const btns = el.querySelector('.rbtns');
+  const add = (label, cls, fn) => { const b = h(`<button class="btn ${cls}">${label}</button>`); b.onclick = fn; btns.append(b); };
+  if (part) {
+    const is = part.is, nxt = part.st[part.st.indexOf(id) + 1], np = is.parts[is.parts.indexOf(part) + 1];
+    if (isComplete(is) && !S.chests[is.key]) add('🎁 לתיבת האוצר!', '', () => { showIsland(is); openChest(is); });
+    else if (nxt && stars > 0) add(`▶ התחנה הבאה: ${stObj(nxt).name}`, 'green', () => runStation(part, nxt));
+    else if (!nxt && np && partDone(part)) {
+      const lk = partLock(np);
+      if (!lk) add(np.final ? '🏆 לאתגר האי!' : `▶ ל${np.label}`, 'green', () => showIsland(is, np.key));
+      else if (lk === 'day') btns.append(h(`<div class="note" style="margin:0">🌙 למדת היום ${nNew(newToday())}. ${esc(np.label)} תיפתח מחר!</div>`));
+    }
+    if (partDone(part)) add(`${emo('🗣️')} מבחן בעל-פה על ${nW(part.words.length)}`, 'grape', () => runOral(part.words, () => showIsland(is, part.key)));
+    add('🔁 עוד פעם', 'blue', () => runStation(part, id));
+    add('🏝️ חזרה לאי', 'white', () => showIsland(is, part.key));
+  } else add('🗺️ חזרה למפה', 'green', showMap);
+  app.append(el);
+  if (stars) { sfx.win(); if (stars >= 2) confetti(); }
+  setTimeout(checkRewards, 900);
+}
+
+/* ---------- מבחן בעל-פה ---------- */
+const HE_FIN = {'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'};
+const heNorm = x => String(x || '').replace(/[\u0591-\u05C7]/g, '').replace(/[ךםןףץ]/g, c => HE_FIN[c]).replace(/[^\u05D0-\u05EA ]/g, ' ').replace(/\s+/g, ' ').trim();
+const heOpts = he => String(he || '').split(/[\/,;()|]|\sאו\s/).map(heNorm).filter(Boolean);
+function heardHe(alts, he){
+  const opts = heOpts(he), strip = x => x.replace(/^[להו]/, '');
+  return alts.some(a => { const t = heNorm(a); if (!t) return false;
+    return opts.some(o => t === o || (' ' + t + ' ').includes(' ' + o + ' ') || sim(t, o) >= .75 || (!o.includes(' ') && o.length > 1 && t.split(' ').some(tok => tok === o || sim(strip(tok), strip(o)) >= .75))); });
+}
+/* בחירת מילים למבחן הכללי: קודם מילים שעוד לא נבחנו, אחר כך מילים שטעה בהן, ואז אלו שנבחנו הכי מזמן */
+function oralPool(){
+  const known = WORDS.filter(w => (S.w[key(w)] || {}).b > 0);
+  const score = w => { const s = S.w[key(w)]; if (!s.od) return -1000; return (s.or ? 0 : -500) + dayNum(s.od) + (s.oc || 0) - (s.ox || 0) * 2 + Math.random(); };
+  return shuffle(known.slice().sort((a, b) => score(a) - score(b)).slice(0, 10));
+}
+function oralBtn(words, label, back){
+  const b = h(`<button class="btn grape oralb">${emo('🗣️')} ${label}</button>`);
+  b.onclick = ev => { ev.stopPropagation(); runOral(words, back); };
+  return b;
+}
+function runOral(words, back, dirFixed){
+  cleanup();
+  const g = gameShell('🗣️ מבחן בעל-פה');
+  g.el.querySelector('.x').onclick = () => { cleanup(); back(); };
+  if (!dirFixed) {
+    g.body.innerHTML = `<div class="card"><div class="hero3d sm">${emo('🗣️')}</div><div class="rtitle" style="font-size:28px;text-align:center">מבחן בעל-פה · ${nW(words.length)}</div><div class="q">רואים מילה – ואומרים את התשובה בקול!</div></div>
+      <div class="rbtns" style="margin:0 auto">
+        <button class="btn blue d" data-d="eh">אנגלית ← עברית<br><small style="font-size:15px;font-weight:500">רואה מילה באנגלית, אומר מה הפירוש</small></button>
+        <button class="btn green d" data-d="he">עברית ← אנגלית<br><small style="font-size:15px;font-weight:500">רואה פירוש, אומר את המילה באנגלית</small></button>
+        <button class="btn d" data-d="mix">🎲 מעורבב</button></div>`;
+    g.body.querySelectorAll('.d').forEach(b => b.onclick = () => { sfx.pop(); runOral(words, back, b.dataset.d); });
+    return;
+  }
+  const queue = shuffle(words).map(w => ({w, r: false})), retried = new Set(), missed = new Set();
+  const total0 = queue.length; let answered = 0, retries = 0, firstOk = 0, earned = 0;
+  const next = () => {
+    g.prog(answered / (total0 + retries));
+    if (!queue.length) return oralResult(words, firstOk, total0, earned, [...missed], back, dirFixed);
+    const item = queue.shift(), w = item.w;
+    const dir = dirFixed === 'mix' ? (Math.random() < .5 ? 'eh' : 'he') : dirFixed;
+    const eh = dir === 'eh' || !w.he;
+    const useSR = SR && !srBroken;
+    g.body.innerHTML = `<div class="q">${eh ? 'מה הפירוש בעברית? 🇮🇱' : 'איך אומרים באנגלית? 🇬🇧'}</div>
+      <div class="card">${eh ? `<div class="word en">${esc(w.en)}</div><div class="sayrow"><button class="say sm a">${emo('🔊')}</button></div><div class="ans-slot"></div>` : `<div class="hero3d sm">${pic(w)}</div><div class="ribbon">${esc(w.he)}</div><div class="ans-slot"></div>`}</div>
+      <div class="oral">${useSR ? `<button class="btn green mic">🎤 לחץ ותגיד</button>` : `<div class="q" style="font-size:17px">אמור את התשובה בקול 🗣️ ואז לחץ "הצג תשובה".<br>או: לחץ על המיקרופון במקלדת ותגיד – אני אבדוק!</div><div class="typerow"><input class="ans" dir="${eh ? 'rtl' : 'ltr'}" lang="${eh ? 'he' : 'en'}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${eh ? 'הקלד או אמור בעברית' : 'type or say in English'}"><button class="btn blue chk">בדוק</button></div>`}
+      <div class="q msg"></div><button class="btn white reveal">${useSR ? '🤷 לא יודע' : '👀 הצג תשובה'}</button></div>`;
+    const q = sel => g.body.querySelector(sel), msg = q('.msg');
+    if (q('.a')) q('.a').onclick = () => say(w.en);
+    if (eh) setTimeout(() => say(w.en), 350);
+    let tries = 0, over = false;
+    const showAns = () => { q('.ans-slot').innerHTML = eh ? `<div class="ribbon" style="animation:popin .5s">${esc(w.he)}</div>` : `<div class="word en" style="animation:popin .5s">${esc(w.en)}</div>`; say(w.en); };
+    const finish = ok => {
+      if (over) return; over = true; answered++;
+      markAnswer(w, ok, 'oral');
+      const s = ws(w); s.od = TODAYS; s.or = ok ? 1 : 0; if (ok) s.oc = (s.oc || 0) + 1; else s.ox = (s.ox || 0) + 1;
+      if (!item.r) { if (ok) firstOk++; else missed.add(w); }
+      if (ok) { earned += 3; addCoins(3); }
+      else if (!retried.has(key(w))) { retried.add(key(w)); retries++; queue.push({w, r: true}); }
+      save();
+    };
+    const graded = ok => { finish(ok); setTimeout(next, ok ? 1100 : 300); };
+    const giveUp = html => { msg.innerHTML = html; showAns(); finish(false); q('.oral').querySelectorAll('button,.typerow').forEach(b => b.remove()); const nb = h('<button class="btn green">הבא ←</button>'); nb.onclick = next; q('.oral').append(nb); };
+    const wrongTry = txt => {
+      tries++; sfx.bad();
+      if (useSR) return giveUp(`${txt ? `שמעתי: <b>"${esc(txt)}"</b><br>` : ''}❌ לא נכון – התשובה הנכונה 👆`);
+      if (tries >= 2) { msg.innerHTML = `${txt ? `שמעתי: "${esc(txt)}" · ` : ''}הנה התשובה 👆`; showAns(); finish(false); q('.oral').querySelectorAll('button,.typerow').forEach(b => b.remove()); const nb = h('<button class="btn green">הבא ←</button>'); nb.onclick = next; q('.oral').append(nb); }
+      else msg.innerHTML = `${txt ? `שמעתי: <b>"${esc(txt)}"</b> – ` : ''}לא בדיוק, נסה שוב! 💪`;
+    };
+    const check = alts => {
+      if (over) return;
+      const ok = eh ? heardHe(alts, w.he) : heard(alts, w.en);
+      if (ok) { sfx.ok(); if (q('.mic')) { q('.mic').disabled = true; q('.mic').textContent = '✔'; } msg.innerHTML = `✅ צדקת! ${alts[0] ? `שמעתי: <b>"${esc(alts[0])}"</b>` : ''}`; showAns(); finish(true); setTimeout(next, 1600); }
+      else wrongTry(alts[0] || '');
+    };
+    q('.reveal').onclick = () => {
+      if (over) return;
+      if (useSR) { sfx.pop(); return giveUp('הנה התשובה 👆 נזכור אותה לפעם הבאה!'); } showAns(); msg.textContent = 'ידעת את התשובה?';
+      q('.oral').querySelectorAll('button,.typerow').forEach(b => b.remove());
+      const row = h('<div class="navrow"><button class="btn white no">✘ לא ידעתי</button><button class="btn green yes">✔ ידעתי!</button></div>');
+      row.querySelector('.yes').onclick = () => { sfx.ok(); graded(true); };
+      row.querySelector('.no').onclick = () => { sfx.pop(); graded(false); };
+      q('.oral').append(row);
+    };
+    if (!useSR) {
+      const inp = q('.ans');
+      q('.chk').onclick = () => { const v = inp.value.trim(); if (!v) { inp.focus(); return; } check([v]); inp.value = ''; };
+      inp.onkeydown = e => { if (e.key === 'Enter') q('.chk').click(); };
+      return;
+    }
+    const mic = q('.mic');
+    mic.onclick = () => {
+      if (over) return;
+      try { speechSynthesis.cancel(); } catch(e){}
+      let rec; try { rec = new SR(); } catch(e) { srBroken = true; return next0(); }
+      rec.lang = eh ? 'he-IL' : 'en-US'; rec.maxAlternatives = 5; rec.interimResults = false; rec.continuous = false;
+      mic.disabled = true; mic.textContent = '👂 מקשיב...';
+      rec.onresult = e => check([...e.results[0]].map(a => a.transcript));
+      rec.onerror = e => { if (['not-allowed','service-not-allowed','audio-capture','network','language-not-supported'].includes(e.error)) { srBroken = true; toast('המיקרופון לא זמין – עוברים לבדיקה עצמית'); next0(); } else if (e.error === 'no-speech') msg.textContent = 'לא שמעתי כלום – נסה שוב 🙂'; };
+      rec.onend = () => { if (!over && mic.isConnected) { mic.disabled = false; mic.textContent = '🎤 לחץ ותגיד'; } };
+      try { rec.start(); } catch(e) { srBroken = true; next0(); }
+    };
+    const next0 = () => { queue.unshift(item); next(); };
+  };
+  next();
+}
+function oralResult(words, ok, total, earned, missed, back, dir){
+  cleanup(); app.innerHTML = '';
+  const pct = total ? ok / total : 1, stars = starsFromPct(pct) - (pct < .5 ? 1 : 0);
+  const bonus = 5 + stars * 5; S.coins += bonus; save(true);
+  const el = h(`<div class="game"><div class="result"><div class="mascot" style="justify-content:center"><div class="bird">${emo(pct >= .7 ? '🦜' : '🐢')}</div></div>
+    <div class="rtitle">ידעת ${ok} מתוך ${total}!</div>
+    <div class="rstars">${[0,1,2].map(i => `<span style="animation-delay:${.2 + i * .25}s" class="${i < stars ? '' : 'dim'}">${emo('⭐')}</span>`).join('')}</div>
+    <div class="pill gold" style="font-size:26px;padding:8px 18px">${emo('🪙')} +${earned + bonus}</div>
+    ${missed.length ? `<div class="note" style="margin:0;width:100%;max-width:360px"><b>מילים לחזק 💪</b><div class="misslist">${missed.map(w => `<button class="mw" data-k="${esc(key(w))}"><span class="en">${esc(w.en)}</span> = ${esc(w.he)}</button>`).join('')}</div></div>` : '<div class="pill win">🏆 בלי אף טעות!</div>'}
+    <div class="rbtns"></div></div></div>`);
+  el.querySelectorAll('.mw').forEach(b => b.onclick = () => say(b.dataset.k));
+  const btns = el.querySelector('.rbtns');
+  const add = (label, cls, fn) => { const b = h(`<button class="btn ${cls}">${label}</button>`); b.onclick = fn; btns.append(b); };
+  if (missed.length) add(`🔁 שוב רק על ${missed.length === 1 ? 'המילה' : nW(missed.length)} שטעיתי`, 'grape', () => runOral(missed, back, dir));
+  add('🔁 מבחן חדש', 'blue', () => runOral(words, back));
+  add('↩ חזרה', 'white', back);
+  app.append(el);
+  if (stars) { sfx.win(); if (stars >= 2) confetti(); }
+  setTimeout(checkRewards, 900);
+}
+
+/* ---------- הכרות ---------- */
+function runIntro(is){
+  const g = gameShell('הכרות עם המילים' + (is.label ? ' · ' + is.label : '')), list = is.words; let i = 0;
+  const show = () => {
+    g.prog(i / list.length);
+    const w = list[i];
+    g.body.innerHTML = `<div class="card" style="animation:rise .45s both"><div class="hero3d">${pic(w)}</div><div class="word en">${esc(w.en)}</div>${sayBtns()}<div class="ribbon">${esc(w.he)}</div>${w.sent ? `<div class="speech">${hl(w.sent, w.en)} <button class="say xs s">${emo('🔊')}</button></div>` : ''}${w.hint ? `<div class="hintbox">💡 ${esc(w.hint)}</div>` : ''}</div><div class="q">${i + 1} / ${list.length}</div><div class="navrow">${i ? '<button class="btn white prev">→ הקודם</button>' : ''}<button class="btn green nxt">${i < list.length - 1 ? 'הבא ←' : 'סיימתי! ✔'}</button></div>`;
+    const q = s => g.body.querySelector(s);
+    q('.a').onclick = () => say(w.en);
+    q('.slow').onclick = () => say(w.en, true);
+    if (q('.s')) q('.s').onclick = () => say(w.sent);
+    if (q('.prev')) q('.prev').onclick = () => { i--; show(); };
+    q('.nxt').onclick = () => { markIntro(w); sfx.pop(); if (i < list.length - 1) { i++; show(); } else { save(); finishStation(is, 'intro', 3, 0); } };
+    setTimeout(() => say(w.en), 350);
+  };
+  show();
+}
+/* ---------- זיכרון ---------- */
+function runMemory(is){
+  const g = gameShell('משחק זיכרון');
+  const words = padWords(shuffle(is.words), 3).slice(0, 6);
+  const cards = shuffle(words.flatMap(w => [{w, t: 'p'}, {w, t: 'e'}]));
+  const cols = cards.length <= 8 ? 4 : 3;
+  g.body.innerHTML = `<div class="q">מצא זוגות: תמונה ↔ מילה באנגלית</div><div class="mem" style="grid-template-columns:repeat(${cols},minmax(0,1fr))"></div><div class="q moves">מהלכים: 0</div>`;
+  const grid = g.body.querySelector('.mem');
+  let open = [], moves = 0, matched = 0, lock = false, earned = 0;
+  cards.forEach(c => {
+    const face = c.t === 'p' ? (c.w.pic ? `${pic(c.w)}${c.w.he ? `<div class="cap">${esc(c.w.he)}</div>` : ''}` : esc(c.w.he)) : `<span class="en">${esc(c.w.en)}</span>`;
+    const b = h(`<button class="mc"><div class="in"><div class="fr">?</div><div class="bk ${c.t === 'p' && c.w.pic ? 'pic' : ''}">${face}</div></div></button>`);
+    c.el = b;
+    b.onclick = () => {
+      if (lock || b.classList.contains('open')) return;
+      b.classList.add('open'); sfx.pop();
+      if (c.t === 'e') say(c.w.en);
+      open.push(c);
+      if (open.length < 2) return;
+      moves++; g.body.querySelector('.moves').textContent = 'מהלכים: ' + moves;
+      const [a, d] = open; open = [];
+      if (a.w === d.w) {
+        setTimeout(() => {
+          a.el.classList.add('match'); d.el.classList.add('match'); sfx.ok(); say(a.w.en);
+          markAnswer(a.w, true, 'memory'); earned += 2; addCoins(2); matched++; g.prog(matched / words.length);
+          if (matched === words.length) { const n = words.length, stars = moves <= n + 2 ? 3 : moves <= n * 2 ? 2 : 1; save(); setTimeout(() => finishStation(is, 'memory', stars, earned), 1000); }
+        }, 350);
+      } else { lock = true; setTimeout(() => { a.el.classList.remove('open'); d.el.classList.remove('open'); lock = false; }, 1000); }
+    };
+    grid.append(b);
+  });
+}
+/* ---------- בלונים ---------- */
+function runBalloon(is){
+  const g = gameShell('בלוני מילים');
+  const pool = padWords(is.words, 4);
+  g.body.innerHTML = '<div class="q">פוצץ את הבלון עם המילה באנגלית!</div><div class="bhead"><div class="target"></div><div class="hearts"></div></div><div class="sky"></div>';
+  const sky = g.body.querySelector('.sky'), tg = g.body.querySelector('.target'), hz = g.body.querySelector('.hearts');
+  const GOAL = 10;
+  let hearts = 3, hits = 0, target = null, balls = [], running = true, last = 0, since = 0, raf = 0, earned = 0;
+  const renderHearts = () => hz.textContent = '❤️'.repeat(Math.max(0, hearts)) + '🤍'.repeat(3 - Math.max(0, hearts));
+  const newTarget = () => { const o = pool.filter(w => w !== target); target = pick(o.length ? o : pool); since = 9; tg.innerHTML = `${target.pic ? pic(target) : ''} <span>${esc(target.he || target.en)}</span>`; };
+  const end = () => { if (!running) return; running = false; cancelAnimationFrame(raf); const stars = hits >= GOAL ? hearts : (hits >= 5 ? 1 : 0); save(); setTimeout(() => finishStation(is, 'balloon', stars, earned), 600); };
+  const lose = () => { hearts--; renderHearts(); sfx.bad(); if (hearts <= 0) end(); };
+  const spawn = now => {
+    const isT = since >= 2 && Math.random() < .55 || since >= 4;
+    const others = pool.filter(w => w !== target);
+    const w = isT || !others.length ? target : pick(others);
+    since = w === target ? 0 : since + 1;
+    const el = h(`<button class="bal" style="background:radial-gradient(circle at 35% 30%,#fff8 0,${pick(BCOL)} 45%);left:${4 + Math.random() * 62}%"><span class="en">${esc(w.en)}</span></button>`);
+    const b = {el, w, start: now, dur: Math.max(3600, 7000 - hits * 300), dead: false};
+    el.addEventListener('pointerdown', ev => { ev.preventDefault(); hit(b); });
+    sky.append(el); balls.push(b);
+  };
+  const hit = b => {
+    if (b.dead || !running) return;
+    if (b.w === target) {
+      b.dead = true; b.el.classList.add('pop'); setTimeout(() => b.el.remove(), 300);
+      sfx.ok(); say(b.w.en); hits++; markAnswer(b.w, true, 'balloon'); earned += 2; addCoins(2); g.prog(hits / GOAL);
+      if (hits >= GOAL) return end();
+      newTarget();
+    } else { b.el.classList.remove('wrongb'); void b.el.offsetWidth; b.el.classList.add('wrongb'); lose(); }
+  };
+  const loop = now => {
+    if (!running) return;
+    if (now - last > Math.max(800, 1300 - hits * 40)) { spawn(now); last = now; }
+    const H = sky.clientHeight + 280;
+    balls.forEach(b => { if (b.dead) return; const p = (now - b.start) / b.dur; b.el.style.transform = `translateY(${-p * H}px)`; if (p >= 1) { b.dead = true; b.el.remove(); if (b.w === target) { toast('הבלון ברח! 💨'); lose(); } } });
+    balls = balls.filter(b => !b.dead || b.el.isConnected);
+    raf = requestAnimationFrame(loop);
+  };
+  renderHearts(); newTarget();
+  CLEAN = () => { running = false; cancelAnimationFrame(raf); };
+  setTimeout(() => { if (running) raf = requestAnimationFrame(loop); }, 700);
+}
+
+boot();
+</script>
+</body>
+</html>
